@@ -38,9 +38,9 @@ describe("robots.txt", () => {
     }
   });
 
-  // Owner decision pending (docs/decisions.md): until then training tokens
-  // keep the behaviour the site always had, open like everyone else.
-  it("leaves the training tokens open until the owner decides", () => {
+  // Owner decision of 2026-11-11 (docs/decisions.md): training tokens stay
+  // open like everyone else.
+  it("leaves the training tokens open, as the owner decided", () => {
     for (const agent of TRAINING_AGENTS) {
       expect(ruleFor(agent), agent).toMatchObject({
         allow: "/",

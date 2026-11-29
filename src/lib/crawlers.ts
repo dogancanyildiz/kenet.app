@@ -13,9 +13,10 @@ export const SEARCH_AGENTS = [
 
 /**
  * Tokens that only govern model training (Google-Extended is a control token,
- * not a crawler; it has no effect on Google Search). Open for now: the owner's
- * decision is pending in docs/decisions.md. Closing them is one change in src/app/robots.ts,
- * `allow` to `disallow: "/"`, and does not touch search visibility.
+ * not a crawler; it has no effect on Google Search). Open by the owner's
+ * decision of 2026-11-11 (docs/decisions.md). Closing them is one change in
+ * src/app/robots.ts, `allow` to `disallow: "/"`, and does not touch search
+ * visibility.
  */
 export const TRAINING_AGENTS = [
   "GPTBot",
