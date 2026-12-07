@@ -248,18 +248,23 @@ describe("home page", () => {
   });
 
   it("references only screenshots that exist, and every screenshot is used", async () => {
-    const { container } = await renderHome("tr");
-    const used = new Set<string>();
-    for (const node of container.querySelectorAll("img, source")) {
-      for (const attr of ["src", "srcset"]) {
-        const value = node.getAttribute(attr);
-        if (value?.startsWith("/screens/")) used.add(value.slice(9));
+    const { SCREENS_DIR } = await import("@/lib/screens");
+    for (const lang of ["tr", "en"] as const) {
+      const { container, unmount } = await renderHome(lang);
+      const dir = `${SCREENS_DIR[lang]}/`;
+      const used = new Set<string>();
+      for (const node of container.querySelectorAll("img, source")) {
+        for (const attr of ["src", "srcset"]) {
+          const value = node.getAttribute(attr);
+          if (value?.startsWith(dir)) used.add(value.slice(dir.length));
+        }
       }
+      const files = readdirSync(join(process.cwd(), "public", dir)).filter(
+        (file) => file.endsWith(".webp")
+      );
+      expect([...used].sort(), lang).toEqual([...files].sort());
+      unmount();
     }
-    const files = readdirSync(join(process.cwd(), "public/screens")).filter(
-      (file) => file.endsWith(".webp")
-    );
-    expect([...used].sort()).toEqual([...files].sort());
   });
 
   it("shows the preview video only where the locale has its own cut", async () => {
