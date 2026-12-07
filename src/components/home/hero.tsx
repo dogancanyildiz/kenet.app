@@ -18,6 +18,8 @@ type HeroProps = {
   storeBadge: string;
   storeBadgeSoon: string;
   phoneAlt: string;
+  /** Screenshot folder for the page language, from SCREENS_DIR. */
+  screensDir: string;
   proof: HeroProof;
 };
 
@@ -31,6 +33,7 @@ export function Hero({
   storeBadge,
   storeBadgeSoon,
   phoneAlt,
+  screensDir,
   proof,
 }: HeroProps) {
   return (
@@ -65,8 +68,8 @@ export function Hero({
       </div>
       <div className="flex justify-center md:justify-end">
         <DeviceFrame
-          srcLight="/screens/today-light.webp"
-          srcDark="/screens/today-dark.webp"
+          srcLight={`${screensDir}/today-light.webp`}
+          srcDark={`${screensDir}/today-dark.webp`}
           alt={phoneAlt}
           preload
           clipMobile

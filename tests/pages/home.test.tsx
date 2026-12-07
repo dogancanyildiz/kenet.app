@@ -262,6 +262,28 @@ describe("home page", () => {
     expect([...used].sort()).toEqual([...files].sort());
   });
 
+  it("shows the preview video only where the locale has its own cut", async () => {
+    const { existsSync } = await import("node:fs");
+    const { PREVIEW_VIDEO } = await import("@/lib/screens");
+    for (const lang of ["tr", "en"] as const) {
+      const { container, unmount } = await renderHome(lang);
+      const videos = container.querySelectorAll("video");
+      const cut = PREVIEW_VIDEO[lang];
+      expect(videos, lang).toHaveLength(cut ? 1 : 0);
+      if (cut) {
+        const video = videos[0]!;
+        expect(video.getAttribute("src")).toBe(cut.src);
+        expect(video.hasAttribute("autoplay")).toBe(false);
+        expect(video.getAttribute("preload")).toBe("none");
+        expect(video.getAttribute("aria-label")).toBeTruthy();
+        for (const file of [cut.src, cut.poster]) {
+          expect(existsSync(`public${file}`), file).toBe(true);
+        }
+      }
+      unmount();
+    }
+  });
+
   it("preloads the hero once per colour scheme, each behind its media query", async () => {
     preloadCalls.length = 0;
     await renderHome("tr");
