@@ -1,19 +1,21 @@
 #!/usr/bin/env node
 // Converts Kenet app screenshots into the WebP files the site serves.
 // Usage:
-//   node scripts/optimize-screens.mjs [source root]
-// The source root defaults to .local/kaynak-ekranlar (gitignored). It holds
-// one folder per capture run; SHOTS below names the run and file for each
-// output, so a newer run is picked by editing one path. PNGs are not
-// committed.
+//   node scripts/optimize-screens.mjs [tr|en] [source root]
+// Locale defaults to tr (output public/screens/); en writes public/screens/en/
+// from the English sample-vault captures (decision 2026-12-07). The source
+// root defaults to .local/kaynak-ekranlar (gitignored). It holds one folder
+// per capture run; SETS below names the run and file for each output, so a
+// newer run is picked by editing one path. PNGs are not committed.
 //
 // Phones: the iPhone captures are the 6.9" store size, 1320×2868 (3x of
 // 440×956), and are scaled to 780 px wide without cropping. The status bar is a clean 09:41 with a
 // full battery, and the floating tab bar is part of how the app looks, so
 // both stay; DeviceFrame uses the same 1320:2868 ratio.
 //
-// Tablet: the iPad captures are stored as 2064×2752 with EXIF orientation 8;
-// rotate() applies it, giving the 2752×2064 landscape image. The top strip
+// Tablet: the tr iPad captures are stored as 2064×2752 with EXIF orientation
+// 8; rotate() applies it, giving the 2752×2064 landscape image. The en
+// captures are already 2752×2064 without EXIF, and rotate() leaves them. The top strip
 // (status bar with the test build's name) and the bottom strip (window
 // resize handle in the corner) are cropped, then the result is scaled to
 // 1600 px wide.
@@ -26,29 +28,61 @@ const QUALITY = 75;
 const PHONE = { width: 1320, height: 2868, outWidth: 780 };
 const TABLET = { cropTop: 56, cropBottom: 64, outWidth: 1600 };
 
-// Second screen-tour.sh --store run of 2026-11-12: the iPad Today shot shows
-// three sample calendar events instead of the permission band.
+// tr: second screen-tour.sh --store run of 2026-11-12: the iPad Today shot
+// shows three sample calendar events instead of the permission band.
 const IPHONE = "store-261112b/iphone";
 const IPAD = "store-261112b/ipad";
+// en: English sample vault, delivered 2026-12-07 (kenet raporlar/asama-18/magaza).
+const EN_IPHONE = "en-icerik-iphone";
+const EN_IPAD = "en-icerik-ipad/bugun";
 
-/** [source file, output name, kind] */
-const SHOTS = [
-  [`${IPHONE}/01-bugun.png`, "today-light", "phone"],
-  [`${IPHONE}/20-koyu-bugun.png`, "today-dark", "phone"],
-  [`${IPHONE}/10-kisi-sayfasi.png`, "person-light", "phone"],
-  [`${IPHONE}/20-koyu-kisi-sayfasi.png`, "person-dark", "phone"],
-  [`${IPHONE}/09-kisiler-liste.png`, "people-light", "phone"],
-  [`${IPHONE}/20-koyu-kisiler.png`, "people-dark", "phone"],
-  [`${IPHONE}/06-gorevler-kanban.png`, "kanban-light", "phone"],
-  [`${IPHONE}/20-koyu-kanban.png`, "kanban-dark", "phone"],
-  [`${IPHONE}/12-hedef-ayrintisi.png`, "goal-light", "phone"],
-  [`${IPHONE}/20-koyu-hedef-ayrintisi.png`, "goal-dark", "phone"],
-  [`${IPAD}/01-bugun.png`, "ipad-today-light", "tablet"],
-  [`${IPAD}/20-koyu-bugun.png`, "ipad-today-dark", "tablet"],
-];
+/** Per locale: output folder under public/screens/ and [source, name, kind]. */
+const SETS = {
+  tr: {
+    dir: "",
+    shots: [
+      [`${IPHONE}/01-bugun.png`, "today-light", "phone"],
+      [`${IPHONE}/20-koyu-bugun.png`, "today-dark", "phone"],
+      [`${IPHONE}/10-kisi-sayfasi.png`, "person-light", "phone"],
+      [`${IPHONE}/20-koyu-kisi-sayfasi.png`, "person-dark", "phone"],
+      [`${IPHONE}/09-kisiler-liste.png`, "people-light", "phone"],
+      [`${IPHONE}/20-koyu-kisiler.png`, "people-dark", "phone"],
+      [`${IPHONE}/06-gorevler-kanban.png`, "kanban-light", "phone"],
+      [`${IPHONE}/20-koyu-kanban.png`, "kanban-dark", "phone"],
+      [`${IPHONE}/12-hedef-ayrintisi.png`, "goal-light", "phone"],
+      [`${IPHONE}/20-koyu-hedef-ayrintisi.png`, "goal-dark", "phone"],
+      [`${IPAD}/01-bugun.png`, "ipad-today-light", "tablet"],
+      [`${IPAD}/20-koyu-bugun.png`, "ipad-today-dark", "tablet"],
+    ],
+  },
+  en: {
+    dir: "en",
+    shots: [
+      [`${EN_IPHONE}/01-bugun.png`, "today-light", "phone"],
+      [`${EN_IPHONE}/koyu/20-koyu-bugun.png`, "today-dark", "phone"],
+      [`${EN_IPHONE}/10-kisi-sayfasi.png`, "person-light", "phone"],
+      [`${EN_IPHONE}/koyu/20-koyu-kisi-sayfasi.png`, "person-dark", "phone"],
+      [`${EN_IPHONE}/09-kisiler-liste.png`, "people-light", "phone"],
+      [`${EN_IPHONE}/koyu/20-koyu-kisiler.png`, "people-dark", "phone"],
+      [`${EN_IPHONE}/06-gorevler-kanban.png`, "kanban-light", "phone"],
+      [`${EN_IPHONE}/koyu/20-koyu-kanban.png`, "kanban-dark", "phone"],
+      [`${EN_IPHONE}/12-hedef-ayrintisi.png`, "goal-light", "phone"],
+      [`${EN_IPHONE}/koyu/20-koyu-hedef-ayrintisi.png`, "goal-dark", "phone"],
+      [`${EN_IPAD}/01-bugun.png`, "ipad-today-light", "tablet"],
+      [`${EN_IPAD}/20-koyu-bugun.png`, "ipad-today-dark", "tablet"],
+    ],
+  },
+};
 
-const root = resolve(process.argv[2] ?? ".local/kaynak-ekranlar");
-const outDir = fileURLToPath(new URL("../public/screens/", import.meta.url));
+const args = process.argv.slice(2);
+const locale = args[0] in SETS ? args.shift() : "tr";
+const { dir, shots: SHOTS } = SETS[locale];
+
+const root = resolve(args[0] ?? ".local/kaynak-ekranlar");
+const outDir = join(
+  fileURLToPath(new URL("../public/screens/", import.meta.url)),
+  dir
+);
 await mkdir(outDir, { recursive: true });
 
 let total = 0;

@@ -25,7 +25,7 @@ type DeviceFrameProps = {
  * tab bar stay). Tablet: landscape iPad capture with the status bar and the
  * resize-handle strip cropped, 1600×1130.
  */
-const SIZES: Record<
+export const SIZES: Record<
   Device,
   {
     width: number;

@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import type { AppLocale } from "@/i18n/routing";
 import { siteUrl } from "@/lib/env";
 import { absoluteUrl, OG_IMAGES } from "@/lib/seo";
+import { SCREENS_DIR } from "@/lib/screens";
 import { site } from "@/lib/site";
 
 /**
@@ -24,7 +25,7 @@ export const APPLICATION_CATEGORY = "LifestyleApplication";
 /** Platforms the store build runs on today. */
 export const OPERATING_SYSTEM = "iOS, iPadOS";
 
-/** Real screens the app markup lists; files under public/screens/. */
+/** Real screens the app markup lists; files under SCREENS_DIR per locale. */
 const SCREENSHOTS = [
   "today-light.webp",
   "person-light.webp",
@@ -77,7 +78,9 @@ export function buildHomeGraph(options: {
     inLanguage: ["tr", "en"],
     url: homeUrl,
     image: `${origin}${OG_IMAGES[locale].path}`,
-    screenshot: SCREENSHOTS.map((file) => `${origin}/screens/${file}`),
+    screenshot: SCREENSHOTS.map(
+      (file) => `${origin}${SCREENS_DIR[locale]}/${file}`
+    ),
     author: { "@id": ids.developer },
   };
 
