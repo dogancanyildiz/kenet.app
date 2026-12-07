@@ -11,6 +11,7 @@ import { Promises } from "@/components/home/promises";
 import { Screens } from "@/components/home/screens";
 import { Vault } from "@/components/home/vault";
 import { Closing } from "@/components/home/closing";
+import { PREVIEW_VIDEO, SCREENS_DIR } from "@/lib/screens";
 
 type PageProps = { params: Promise<{ lang: string }> };
 
@@ -37,31 +38,34 @@ export default async function HomePage({ params }: PageProps) {
     { title: t("promise3Title"), body: t("promise3Body") },
   ];
 
+  const dir = SCREENS_DIR[locale];
+  const previewVideo = PREVIEW_VIDEO[locale];
+
   const phones = [
     {
-      srcLight: "/screens/person-light.webp",
-      srcDark: "/screens/person-dark.webp",
+      srcLight: `${dir}/person-light.webp`,
+      srcDark: `${dir}/person-dark.webp`,
       alt: t("screenPersonAlt"),
       title: t("screenPersonTitle"),
       caption: t("screenPersonCaption"),
     },
     {
-      srcLight: "/screens/people-light.webp",
-      srcDark: "/screens/people-dark.webp",
+      srcLight: `${dir}/people-light.webp`,
+      srcDark: `${dir}/people-dark.webp`,
       alt: t("screenPeopleAlt"),
       title: t("screenPeopleTitle"),
       caption: t("screenPeopleCaption"),
     },
     {
-      srcLight: "/screens/kanban-light.webp",
-      srcDark: "/screens/kanban-dark.webp",
+      srcLight: `${dir}/kanban-light.webp`,
+      srcDark: `${dir}/kanban-dark.webp`,
       alt: t("screenKanbanAlt"),
       title: t("screenKanbanTitle"),
       caption: t("screenKanbanCaption"),
     },
     {
-      srcLight: "/screens/goal-light.webp",
-      srcDark: "/screens/goal-dark.webp",
+      srcLight: `${dir}/goal-light.webp`,
+      srcDark: `${dir}/goal-dark.webp`,
       alt: t("screenGoalAlt"),
       title: t("screenGoalTitle"),
       caption: t("screenGoalCaption"),
@@ -69,8 +73,8 @@ export default async function HomePage({ params }: PageProps) {
   ] as const;
 
   const tablet = {
-    srcLight: "/screens/ipad-today-light.webp",
-    srcDark: "/screens/ipad-today-dark.webp",
+    srcLight: `${dir}/ipad-today-light.webp`,
+    srcDark: `${dir}/ipad-today-dark.webp`,
     alt: t("tabletAlt"),
     caption: t("tabletCaption"),
   };
@@ -88,6 +92,7 @@ export default async function HomePage({ params }: PageProps) {
           storeBadge={t("storeBadge")}
           storeBadgeSoon={t("storeBadgeSoon")}
           phoneAlt={t("phoneAlt")}
+          screensDir={dir}
           proof={{
             label: t("proofLabel"),
             items: [
@@ -139,6 +144,14 @@ export default async function HomePage({ params }: PageProps) {
           title={t("screensTitle")}
           phones={phones}
           tablet={tablet}
+          video={
+            previewVideo && {
+              ...previewVideo,
+              label: t("previewLabel"),
+              title: t("previewTitle"),
+              caption: t("previewCaption"),
+            }
+          }
         />
       </PageSection>
 

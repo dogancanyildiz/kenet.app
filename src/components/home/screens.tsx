@@ -1,5 +1,5 @@
 import { SectionHeading } from "@/components/layout/section-heading";
-import { DeviceFrame } from "@/components/home/device-frame";
+import { DeviceFrame, SIZES } from "@/components/home/device-frame";
 
 export type ScreenItem = {
   srcLight: string;
@@ -16,6 +16,15 @@ type ScreensProps = {
   title: string;
   phones: readonly ScreenItem[];
   tablet: Omit<ScreenItem, "title">;
+  /** App Preview video; omitted for a locale without its own cut. */
+  video?: {
+    src: string;
+    poster: string;
+    /** Accessible name of the player. */
+    label: string;
+    title: string;
+    caption: string;
+  };
 };
 
 /**
@@ -23,10 +32,37 @@ type ScreensProps = {
  * below it running off the tile's bottom edge (the tab bar is cut, the
  * screen's content is not). Below the strip, the iPad in landscape.
  */
-export function Screens({ label, title, phones, tablet }: ScreensProps) {
+export function Screens({ label, title, phones, tablet, video }: ScreensProps) {
+  const shell = SIZES.phone;
   return (
     <>
       <SectionHeading label={label} title={title} />
+      {video && (
+        // The cut has voice and music: no autoplay, nothing loads before play.
+        <figure className="mt-6 flex flex-col items-center gap-6 md:flex-row md:items-center md:gap-10">
+          <div
+            className={`w-full max-w-[260px] shrink-0 bg-device-bezel shadow-(--device-shadow) ${shell.shell}`}
+          >
+            <video
+              src={video.src}
+              poster={video.poster}
+              aria-label={video.label}
+              controls
+              playsInline
+              preload="none"
+              className={`block w-full bg-paper ${shell.aspect} ${shell.screen}`}
+            />
+          </div>
+          <figcaption className="max-w-md">
+            <p className="text-[17px] leading-6 font-semibold tracking-tight text-balance">
+              {video.title}
+            </p>
+            <p className="mt-2 text-[15px] leading-6 text-pretty text-text-secondary">
+              {video.caption}
+            </p>
+          </figcaption>
+        </figure>
+      )}
       <div className="-mx-4 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0">
         {phones.map((phone) => (
           <figure
