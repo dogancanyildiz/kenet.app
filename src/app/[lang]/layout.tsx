@@ -120,6 +120,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
   const t = await getTranslations({ locale: lang, namespace: "a11y" });
   const messages = await getMessages();
   const clientMessages = pickMessages(messages, CLIENT_MESSAGE_NAMESPACES);
+  // Build variable: the layout is prerendered, so it is read once at build.
+  const umamiWebsiteId = process.env.UMAMI_WEBSITE_ID?.trim();
 
   return (
     // The boot script sets data-theme before hydration, so the attribute
@@ -127,6 +129,17 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
     <html lang={lang} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
+        {/* No UMAMI_WEBSITE_ID, no tag. Production only: a dev build would
+            write local views into the real numbers. data-domains drops
+            every host but the canonical one. */}
+        {process.env.NODE_ENV === "production" && umamiWebsiteId && (
+          <script
+            defer
+            src={`${site.umamiOrigin}/script.js`}
+            data-website-id={umamiWebsiteId}
+            data-domains={new URL(siteUrl()).hostname}
+          />
+        )}
       </head>
       <body className="flex min-h-dvh flex-col font-sans text-text">
         <NextIntlClientProvider messages={clientMessages}>

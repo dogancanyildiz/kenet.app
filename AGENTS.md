@@ -45,15 +45,15 @@
 
 ## Değişmez kurallar
 
-| No  | Kural                                                                                                                                | Gerekçe                                                                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
-| 1   | `/gizlilik`, `/destek`, `/en/privacy`, `/en/support` yolları değişmez.                                                               | Mağaza kaydı bu adresleri taşır.                                                   |
-| 2   | Her sayfa iki dilde de vardır; `messages/en.json` ve `messages/tr.json` aynı anahtar kümesini taşır ve her anahtar kodda kullanılır. | `tests/i18n/messages.test.ts` kilitler.                                            |
-| 3   | `src/app/[lang]/` altındaki her sayfa `setRequestLocale` çağırır ve statik üretilir.                                                 | Unutan sayfa sessizce statik üretimden düşer; `npm run verify:routes` yakalar.     |
-| 4   | Renk yalnız `globals.css` belirteçlerinden gelir; bileşende hex yoktur. Metin rolleri 4,5:1, kontrol çizgisi 3:1 kontrast taşır.     | `tests/design/tokens.test.ts` ölçer. Kaynak: Şafak.                                |
-| 5   | Site çerez kullanmaz, hesap açmaz, üçüncü taraf betik yüklemez.                                                                      | Ürün vaadi "veri kullanıcınındır" siteye de uygulanır. Ölçüm eklenirse önce karar. |
-| 6   | Ürün hakkında metin `kenet/docs/product.md` ile çelişmez; var olmayan özellik yazılmaz.                                              | Mağaza sayfası ve site aynı ürünü anlatır.                                         |
-| 7   | Güvenlik başlıkları ve CSP `next.config.ts` içinde kalır; `unsafe-eval` üretime girmez.                                              | `tests/deploy/security-headers.test.ts` kilitler.                                  |
+| No  | Kural                                                                                                                                              | Gerekçe                                                                                              |
+| --- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| 1   | `/gizlilik`, `/destek`, `/en/privacy`, `/en/support` yolları değişmez.                                                                             | Mağaza kaydı bu adresleri taşır.                                                                     |
+| 2   | Her sayfa iki dilde de vardır; `messages/en.json` ve `messages/tr.json` aynı anahtar kümesini taşır ve her anahtar kodda kullanılır.               | `tests/i18n/messages.test.ts` kilitler.                                                              |
+| 3   | `src/app/[lang]/` altındaki her sayfa `setRequestLocale` çağırır ve statik üretilir.                                                               | Unutan sayfa sessizce statik üretimden düşer; `npm run verify:routes` yakalar.                       |
+| 4   | Renk yalnız `globals.css` belirteçlerinden gelir; bileşende hex yoktur. Metin rolleri 4,5:1, kontrol çizgisi 3:1 kontrast taşır.                   | `tests/design/tokens.test.ts` ölçer. Kaynak: Şafak.                                                  |
+| 5   | Site çerez kullanmaz, hesap açmaz, üçüncü taraf betik yüklemez. Tek dış betik sahibinin kendi sunucusundaki çerezsiz Umami'dir (karar 2026-12-08). | Ürün vaadi "veri kullanıcınındır" siteye de uygulanır. Başka ölçüm ya da betik eklenirse önce karar. |
+| 6   | Ürün hakkında metin `kenet/docs/product.md` ile çelişmez; var olmayan özellik yazılmaz.                                                            | Mağaza sayfası ve site aynı ürünü anlatır.                                                           |
+| 7   | Güvenlik başlıkları ve CSP `next.config.ts` içinde kalır; `unsafe-eval` üretime girmez.                                                            | `tests/deploy/security-headers.test.ts` kilitler.                                                    |
 
 ## Kalite kapıları
 

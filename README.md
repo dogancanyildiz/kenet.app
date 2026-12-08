@@ -97,7 +97,8 @@ Belirsiz bir ad varsa uygulama sorar, tahmin etmez.
 | Mac            | Mağazaya iPhone ve iPad sürümünden sonra girer.                      |
 | Dil            | Arayüz Türkçe ve İngilizcedir; cihazda Kenet için seçili dili izler. |
 
-Uygulama veri toplamaz, bu site çerez kullanmaz, hesap açmaz ve üçüncü taraf betik yüklemez.
+Uygulama veri toplamaz, bu site çerez kullanmaz, hesap açmaz ve üçüncü taraf betik yüklemez;
+ziyaretleri geliştiricinin kendi sunucusundaki çerezsiz Umami ile sayar.
 Ayrıntı [gizlilik politikasında](https://www.kenet.app/gizlilik).
 
 ## Destek

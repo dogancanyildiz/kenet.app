@@ -36,7 +36,7 @@ Görseller `public/screens/*.webp`; dil başına klasör `SCREENS_DIR` (`src/lib
 | 2 | Özet (kart) | Üç cümle: veri cihazda ya da kendi iCloud'unda; hesap yok; uygulama veri toplamaz |
 | 3 | Uygulamanın eriştiği veriler (kart) | Satır başına h3 ve üç cevaplı tanım listesi (ne için, nerede durur, kapatılabilir mi); telefonda alt alta, geniş ekranda iki sütun. Kasa satırı uygulama silinince neyin kaldığını ayırır (yerel kasa iPhone ve iPad'de silinir, iCloud Drive ve seçilen klasör kalır); takvim satırı okuma ile yazmayı (eklenen, düzenlenen, silinen etkinlik; doğum günü; görev ve olay yazılmaz) ve tam erişim iznini anlatır. 10 satır: kasa dosyaları, takvim, konum, bildirimler, iCloud, Siri ve Kısayollar, widget ve paylaşım verisi, Face ID ya da Touch ID, rehber seçici, sistemin günlük önerileri |
 | 4 | Toplanmayan veriler (kart) | Analitik, çökme raporu, reklam kimliği, hesap, üçüncü taraf SDK; gizlilik bildirimine gönderme |
-| 5 | Bu site (kart) | Çerez yok, hesap yok, üçüncü taraf yok; erişim günlükleri Cloudflare ve kendi sunucuda oluşur, ölçüm için kullanılmaz |
+| 5 | Bu site (kart) | Çerez yok, hesap yok, üçüncü taraf yok; ziyaretler sahibin kendi sunucusundaki çerezsiz Umami ile sayılır ve neyin kaydedildiği yazılır; erişim günlükleri Cloudflare ve kendi sunucuda oluşur, ölçüm için kullanılmaz |
 | 6 | Değişiklikler ve iletişim (kart) | Değişiklik bu sayfada tarihle; `/destek` sayfasına yerelleşmiş `Link` |
 
 Her satır Kenet kodundaki ve belgelerindeki kanıta dayanır; kanıt tablosu PR #7 açıklamasında ve uygulayıcı raporundadır. Tablo yerine liste ve tanım listesi seçildi: içerik tek kopya kalır ve dar ekranda yatay kaydırma olmaz. Bileşenler `src/components/privacy/`; test `tests/pages/privacy.test.tsx`.
