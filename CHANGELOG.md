@@ -5,6 +5,19 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) biçimini izle
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-08
+
+### Features
+
+- `afaa73f` çerezsiz Umami ile ziyaret sayımı (#40)
+
+### Other
+
+- `6369862` ajan listesinde Cursor ve Codex yerine Antigravity ve Copilot (#39)
+- `a20deb2` **release**: sync version v0.4.0 (#38)
+
+**Tam değişiklik listesi**: [v0.4.0...v0.5.0](https://github.com/dogancanyildiz/kenet.app/compare/v0.4.0...v0.5.0)
+
 ## [0.4.0] - 2026-12-07
 
 ### Features
