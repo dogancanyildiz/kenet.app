@@ -5,6 +5,20 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) biçimini izle
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-07
+
+### Features
+
+- `92ebd99` tanıtım videoları ve EN içerikli ekran görüntüleri (#36)
+
+### Other
+
+- `c2f39c4` **deps**: bump the npm-minor-patch group across 1 directory with 11 updates (#35)
+- `acdd8eb` eğitim botu kararı ve kök adres notu güncel (#31)
+- `17e221e` **release**: sync version v0.3.0 (#26)
+
+**Tam değişiklik listesi**: [v0.3.0...v0.4.0](https://github.com/dogancanyildiz/kenet.app/compare/v0.3.0...v0.4.0)
+
 ## [0.3.0] - 2026-11-13
 
 ### Features

@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { site } from "./src/lib/site";
 
 /**
  * The enforced policy keeps script-src 'unsafe-inline': the App Router streams
@@ -7,13 +8,14 @@ import createNextIntlPlugin from "next-intl/plugin";
  * per request nonce, which forces every route out of the static prerender.
  * Every page here is statically generated and that is the property we keep.
  * 'unsafe-eval' and ws: are development only (React Refresh and HMR).
+ * The Umami origin is production only, like the tag in the locale layout.
  */
 function buildContentSecurityPolicy(isProduction: boolean): string {
   const scriptSrc = isProduction
-    ? "script-src 'self' 'unsafe-inline'"
+    ? `script-src 'self' 'unsafe-inline' ${site.umamiOrigin}`
     : "script-src 'self' 'unsafe-inline' 'unsafe-eval'";
   const connectSrc = isProduction
-    ? "connect-src 'self'"
+    ? `connect-src 'self' ${site.umamiOrigin}`
     : "connect-src 'self' ws:";
 
   return [

@@ -48,4 +48,4 @@
 
 ## Sonraki fikirler
 
-Ekran görüntüleri galerisi, sürüm notları, basın kiti, OG görseli, çerezsiz ölçüm (ayrı karar).
+Ekran görüntüleri galerisi, sürüm notları, basın kiti, OG görseli.

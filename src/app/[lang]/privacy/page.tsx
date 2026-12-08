@@ -19,7 +19,7 @@ type PageProps = { params: Promise<{ lang: string }> };
  * Date of the policy text in force. Change it together with the text; the
  * page formats it per locale. Midnight UTC so the day never shifts.
  */
-const UPDATED = "2026-11-13";
+const UPDATED = "2026-12-08";
 
 const listClass = `${bulletListClass} grid gap-2 [&:not(:first-child)]:mt-4`;
 
@@ -117,7 +117,7 @@ export default async function PrivacyPage({ params }: PageProps) {
     t("notCollected4"),
     t("notCollected5"),
   ];
-  const site = [t("site1"), t("site2"), t("site3"), t("site4")];
+  const site = [t("site1"), t("site2"), t("site3"), t("site4"), t("site5")];
 
   return (
     <>
