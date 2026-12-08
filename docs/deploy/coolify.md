@@ -10,7 +10,7 @@
 ## Coolify
 
 1. Yeni kaynak: GitHub App ile `dogancanyildiz/kenet.app`, dal `main`, build pack **Dockerfile**.
-2. Build değişkenleri: `NEXT_PUBLIC_SITE_URL=https://www.kenet.app`. `NEXT_PUBLIC_BUILD_SHA` ve `NEXT_PUBLIC_BUILD_DATE` boş bırakılır; Dockerfile `SOURCE_COMMIT` ve derleme saatine düşer.
+2. Build değişkenleri: `NEXT_PUBLIC_SITE_URL=https://www.kenet.app`. `NEXT_PUBLIC_BUILD_SHA` ve `NEXT_PUBLIC_BUILD_DATE` boş bırakılır; Dockerfile `SOURCE_COMMIT` ve derleme saatine düşer. `UMAMI_WEBSITE_ID` Umami'deki site kimliğidir; girilmezse ölçüm betiği basılmaz.
 3. Port 3000; sağlık kontrolü imajın kendi `HEALTHCHECK` komutudur (`/api/health`).
 4. Alan adları `https://www.kenet.app,https://kenet.app`. "Redirect to www" açık, kalıcı (301).
 5. Preview Deployments kapalı: tek geliştirici, her PR CI'dan geçer.

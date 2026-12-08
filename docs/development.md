@@ -40,8 +40,9 @@ npm run dev        # http://localhost:3000
 | `NEXT_PUBLIC_SITE_URL`   | Build           | Evet    | `https://www.kenet.app`. `next build` istemci paketine gömer.                                                        |
 | `NEXT_PUBLIC_BUILD_SHA`  | Build           | Hayır   | Altbilgideki commit. CI `github.sha` geçer; Coolify'da boş bırakılır, Dockerfile `SOURCE_COMMIT` değerine düşer. |
 | `NEXT_PUBLIC_BUILD_DATE` | Build           | Hayır   | ISO derleme zamanı; boşsa derleme anındaki UTC.                                                                  |
+| `UMAMI_WEBSITE_ID`       | Build           | Hayır   | Umami'deki site kimliği (umami.dravcore.com, Settings > Websites). Boşsa ölçüm betiği basılmaz; CI boş bırakır. |
 
-Site çerez kullanmaz, hesap açmaz ve üçüncü taraf betik yüklemez. Ölçüm eklenmesi ayrı bir karardır.
+Site çerez kullanmaz, hesap açmaz ve üçüncü taraf betik yüklemez. Ziyaretler sahibin kendi sunucusundaki çerezsiz Umami ile sayılır (karar 2026-12-08): köken `src/lib/site.ts` içindedir, betik yalnız üretim derlemesinde ve `UMAMI_WEBSITE_ID` varsa yüklenir.
 
 ## Belge haritası
 

@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { site } from "@/lib/site";
 
 /**
  * Locks the response headers next.config.ts emits. The assertions read the
@@ -53,6 +54,16 @@ describe("static security headers", () => {
     expect(csp).toContain("base-uri 'self'");
     expect(csp).not.toContain("'unsafe-eval'");
     expect(csp).not.toContain("ws:");
+  });
+
+  it("names the umami origin, and only it, for scripts and beacons", async () => {
+    const { forSource } = await loadHeaders("production");
+    const csp = value(forSource("/:path*"), "Content-Security-Policy") ?? "";
+
+    expect(csp).toContain(
+      `script-src 'self' 'unsafe-inline' ${site.umamiOrigin};`
+    );
+    expect(csp).toContain(`connect-src 'self' ${site.umamiOrigin};`);
   });
 });
 
