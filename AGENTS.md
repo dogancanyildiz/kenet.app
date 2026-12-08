@@ -4,7 +4,7 @@
 
 **Kapsam:**
 
-- Claude Code, Cursor, Codex ve öteki CLI ajanları.
+- Claude Code, Antigravity, Copilot ve öteki CLI ajanları.
 - Proje, belge, kod, git, sürüm, gizlilik ve onay kuralları.
 - `CLAUDE.md` yalnız bu dosyayı içe aktarır; ayrı kural taşımaz.
 
