@@ -5,6 +5,22 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) biçimini izle
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-15
+
+### Fixes
+
+- `a4530fb` **deps**: Next.js 16.5.1 güvenlik güncellemesi (#43)
+
+### Other
+
+- `abbc0ea` **deps-dev**: bump @testing-library/jest-dom from 7.0.1 to 8.0.0 (#45)
+- `b587975` **deps**: bump the npm-minor-patch group with 4 updates (#44)
+- `e5b8872` **deps**: bump node from `a34ab6d` to `c20202e` (#27)
+- `89ecdf3` **deps**: bump the actions group across 1 directory with 4 updates (#34)
+- `ba67fdd` **release**: sync version v0.5.0 (#42)
+
+**Tam değişiklik listesi**: [v0.5.0...v0.5.1](https://github.com/dogancanyildiz/kenet.app/compare/v0.5.0...v0.5.1)
+
 ## [0.5.0] - 2026-12-08
 
 ### Features
