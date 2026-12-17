@@ -5,6 +5,19 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) biçimini izle
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-17
+
+### Fixes
+
+- `5811a27` gizlilik sayfasında erişim günlüğü ve Umami cümlelerini düzelt (#54)
+- `8cf0ea7` load the page fresh when the language changes (#53)
+
+### Other
+
+- `18b484b` **release**: sync version v0.6.0 (#52)
+
+**Tam değişiklik listesi**: [v0.6.0...v0.6.1](https://github.com/dogancanyildiz/kenet.app/compare/v0.6.0...v0.6.1)
+
 ## [0.6.0] - 2026-12-17
 
 ### Features

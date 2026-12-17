@@ -1,11 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
 import { SectionHeading } from "@/components/layout/section-heading";
-import {
-  IconDocument,
-  IconSwap,
-  IconTaskCheck,
-} from "@/components/home/promise-icons";
+import { IconDocument, IconSwap, IconTaskCheck } from "@/components/ui/icons";
 
 type PromiseItem = {
   title: string;

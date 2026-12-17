@@ -386,33 +386,6 @@
     text-underline-offset: 3px;
   }
 
-  /* Pair of theme-specific images: show the one that matches the system. */
-  .only-light {
-    display: block;
-  }
-
-  .only-dark {
-    display: none;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .only-light {
-      display: none;
-    }
-
-    :root:not([data-theme="light"]) .only-dark {
-      display: block;
-    }
-  }
-
-  :root[data-theme="dark"] .only-light {
-    display: none;
-  }
-
-  :root[data-theme="dark"] .only-dark {
-    display: block;
-  }
-
   /* Theme button: the moon offers dark while light is on screen, the sun
      offers light while dark is. Same selectors as the tokens, so the glyph
      always matches the page. */

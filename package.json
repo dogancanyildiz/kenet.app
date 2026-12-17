@@ -1,6 +1,6 @@
 {
   "name": "kenet.app",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -13,7 +13,7 @@
     "format": "prettier --check .",
     "format:write": "prettier --write .",
     "verify:routes": "node scripts/assert-static-routes.mjs",
-    "release:check": "node scripts/release-version.mjs --dry-run",
+    "release:check": "node scripts/release-version.mjs",
     "icons": "node scripts/render-icons.mjs",
     "og": "node scripts/render-og.mjs"
   },
@@ -30,7 +30,6 @@
     "@tailwindcss/postcss": "^4",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
-    "@testing-library/user-event": "^14.6.15",
     "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",
