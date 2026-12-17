@@ -6,8 +6,6 @@
 //
 // Usage:
 //   node scripts/release-version.mjs                       # print JSON, write nothing
-//   node scripts/release-version.mjs --dry-run             # same, explicit
-//   node scripts/release-version.mjs --print-notes         # include the notes in the JSON
 //   node scripts/release-version.mjs --notes-out notes.md  # also write the notes
 //   node scripts/release-version.mjs --version 1.0.0       # force the version
 //   node scripts/release-version.mjs --write-changelog     # prepend to CHANGELOG.md
@@ -93,8 +91,7 @@ export function parseCommit(commit) {
  */
 export function decideBump(commits) {
   let bump = null;
-  for (const raw of commits) {
-    const commit = raw.type === undefined ? parseCommit(raw) : raw;
+  for (const commit of commits) {
     let candidate = null;
     if (commit.breaking) {
       candidate = "major";
@@ -124,8 +121,7 @@ export function bumpVersion(version, bump) {
 
 export function groupCommits(commits) {
   const groups = { features: [], fixes: [], other: [] };
-  for (const raw of commits) {
-    const commit = raw.type === undefined ? parseCommit(raw) : raw;
+  for (const commit of commits) {
     if (commit.type === "feat") groups.features.push(commit);
     else if (commit.type === "fix") groups.fixes.push(commit);
     else groups.other.push(commit);
@@ -319,21 +315,17 @@ function packageVersion() {
 
 export function parseArgs(argv) {
   const options = {
-    dryRun: false,
-    printNotes: false,
     writeChangelog: false,
     version: null,
     notesOut: null,
     notesIn: null,
     previousTag: null,
-    date: null,
   };
   const takesValue = new Set([
     "--version",
     "--notes-out",
     "--notes-in",
     "--previous-tag",
-    "--date",
   ]);
   for (let i = 0; i < argv.length; i += 1) {
     const flag = argv[i];
@@ -342,12 +334,6 @@ export function parseArgs(argv) {
       throw new Error(`${flag} needs a value`);
     }
     switch (flag) {
-      case "--dry-run":
-        options.dryRun = true;
-        break;
-      case "--print-notes":
-        options.printNotes = true;
-        break;
       case "--write-changelog":
         options.writeChangelog = true;
         break;
@@ -366,18 +352,11 @@ export function parseArgs(argv) {
       case "--previous-tag":
         options.previousTag = value || null;
         break;
-      case "--date":
-        options.date = value;
-        break;
       default:
         throw new Error(`unknown flag: ${flag}`);
     }
   }
   return options;
-}
-
-function today() {
-  return new Date().toISOString().slice(0, 10);
 }
 
 function main(argv) {
@@ -405,10 +384,9 @@ function main(argv) {
         previousTag: options.previousTag,
         tag,
       }),
-      notes: options.printNotes ? notes : null,
     };
-    if (options.writeChangelog && !options.dryRun) {
-      writeChangelog({ ...result, options, repoUrl, notes });
+    if (options.writeChangelog) {
+      writeChangelog({ ...result, repoUrl, notes });
     }
     process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
     return;
@@ -451,29 +429,19 @@ function main(argv) {
     compareUrl: shouldRelease
       ? compareUrl({ repoUrl, previousTag, tag })
       : null,
-    // The notes can run to hundreds of lines; they stay out of the JSON
-    // unless they were asked for, and go to --notes-out for real use.
-    notes: options.printNotes ? notes : null,
   };
 
-  if (shouldRelease && options.notesOut && !options.dryRun) {
+  if (shouldRelease && options.notesOut) {
     writeFileSync(options.notesOut, notes, "utf8");
   }
-  if (shouldRelease && options.writeChangelog && !options.dryRun) {
-    writeChangelog({ ...result, options, repoUrl, notes });
+  if (shouldRelease && options.writeChangelog) {
+    writeChangelog({ ...result, repoUrl, notes });
   }
 
   process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
 }
 
-function writeChangelog({
-  version,
-  tag,
-  previousTag,
-  options,
-  repoUrl,
-  notes,
-}) {
+function writeChangelog({ version, tag, previousTag, repoUrl, notes }) {
   // Read first and map the missing-file error, instead of an existsSync
   // check followed by the read: the two calls are not atomic and CodeQL
   // flags the gap (js/file-system-race). The outcome for the caller is the
@@ -489,7 +457,7 @@ function writeChangelog({
   }
   const next = insertChangelogEntry(changelog, {
     version,
-    date: options.date ?? today(),
+    date: new Date().toISOString().slice(0, 10),
     notes,
     repoUrl,
     previousTag,

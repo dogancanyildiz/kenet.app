@@ -36,7 +36,7 @@ permissions:
   pull-requests: write
 
 # Releases must not overlap: a cancelled run could leave a pushed tag without
-# its GitHub Release or its sync pull request.
+# its GitHub Release.
 concurrency:
   group: release-main
   cancel-in-progress: false
@@ -115,30 +115,9 @@ jobs:
             echo "notes=$notes"
           } >> "$GITHUB_OUTPUT"
 
-      - name: Tag the released commit
-        if: steps.decide.outputs.should-release == 'true'
-        env:
-          TAG: ${{ steps.decide.outputs.tag }}
-        run: |
-          set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git tag -a "$TAG" -m "$TAG" "$RELEASE_SHA"
-          git push origin "refs/tags/$TAG"
-
-      - name: Publish the GitHub Release
-        if: steps.decide.outputs.should-release == 'true'
-        env:
-          TAG: ${{ steps.decide.outputs.tag }}
-          NOTES: ${{ steps.decide.outputs.notes }}
-        run: |
-          set -euo pipefail
-          gh release create "$TAG" \
-            --title "$TAG" \
-            --notes-file "$NOTES" \
-            --verify-tag \
-            --latest
-
+      # Before the tag on purpose: the next version is derived from the tags, so
+      # a run that fails here can simply be re-run. Every step below is safe to
+      # repeat.
       - name: Open the version sync pull request against dev
         if: steps.decide.outputs.should-release == 'true'
         env:
@@ -148,6 +127,8 @@ jobs:
           NOTES: ${{ steps.decide.outputs.notes }}
         run: |
           set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           branch="release/sync-$TAG"
           git fetch origin "+refs/heads/dev:refs/remotes/origin/dev"
           git switch --force-create "$branch" "origin/dev"
@@ -171,7 +152,7 @@ jobs:
 
           body="$RUNNER_TEMP/sync-pr-body.md"
           {
-            printf '%s\n\n' "$TAG is tagged on main and published as a GitHub Release."
+            printf '%s\n\n' "The release run that opened this pull request tags $TAG on main and publishes it as a GitHub Release."
             printf '%s\n\n' "This pull request carries the version metadata back to dev so the two branches do not drift:"
             printf '%s\n' "- \`package.json\` and \`package-lock.json\` set to $VERSION"
             printf '%s\n\n' "- the $VERSION entry prepended to \`CHANGELOG.md\`"
@@ -187,4 +168,23 @@ jobs:
               --head "$branch" \
               --title "chore(release): sync version $TAG" \
               --body-file "$body"
+          fi
+
+      - name: Tag the released commit and publish the GitHub Release
+        if: steps.decide.outputs.should-release == 'true'
+        env:
+          TAG: ${{ steps.decide.outputs.tag }}
+          NOTES: ${{ steps.decide.outputs.notes }}
+        run: |
+          set -euo pipefail
+          git tag -a "$TAG" -m "$TAG" "$RELEASE_SHA"
+          git push origin "refs/tags/$TAG"
+          # A tag without its release would make a re-run see nothing to do.
+          if ! gh release create "$TAG" \
+            --title "$TAG" \
+            --notes-file "$NOTES" \
+            --verify-tag \
+            --latest; then
+            git push origin ":refs/tags/$TAG"
+            exit 1
           fi
