@@ -5,6 +5,18 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) biçimini izle
 
 ## [Unreleased]
 
+## [0.6.3] - 2026-12-17
+
+### Fixes
+
+- `066627e` yapılandırılmış veri mağazadaki fiyat ve kategoriyle eşitlendi (#62)
+
+### Other
+
+- `0654d9c` **release**: sync version v0.6.2 (#61)
+
+**Tam değişiklik listesi**: [v0.6.2...v0.6.3](https://github.com/dogancanyildiz/kenet.app/compare/v0.6.2...v0.6.3)
+
 ## [0.6.2] - 2026-12-17
 
 ### Fixes
