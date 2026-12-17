@@ -34,7 +34,7 @@
 | İnceleme | Bitti | Opus iki tur: 0 yüksek; 6 orta ve 25 düşük düzeltildi ya da ürün sorusu olarak PR gövdesine yazıldı |
 | Görsel doğrulama | Kullanıcıda | Açık ve koyu modda, Kontrastı Artır açıkken bakılacak; tarayıcı aracı yok |
 
-Ürün sahibine kalan sorular (PR #7 ve #4 gövdelerinde): erişim günlüğü saklama süresi, Apple'ın kendi tanılama paylaşımının anılması, "uygulama silinse de dosyalar kalır" vaadinin iOS yerel kasasıyla çelişkisi, günlük önerileri ilk sürümde kapalıysa 10. satır, Mac sürümünde yeniden gözden geçirme, künyedeki "6 ilke" sayısının sayfada karşılığı olmaması.
+Ürün sahibine kalan sorular (PR #7 ve #4 gövdelerinde): Mac sürümünde yeniden gözden geçirme, künyedeki "6 ilke" sayısının sayfada karşılığı olmaması. Yanıtlananlar (2026-12-17): erişim günlüğü süresi ve Apple tanılama paylaşımı `docs/decisions.md` içinde; "uygulama silinse de dosyalar kalır" ayrımı PR #10'dan beri kasa satırında; günlük önerileri `v1.0` iPhone sürümünde var, 10. satır doğru.
 
 **Çıkış ölçütü:** Üç sayfa iki dilde yayına hazır; CI yeşil; Opus incelemesi orta ve üstü bulgu bırakmadı. Sağlandı.
 
