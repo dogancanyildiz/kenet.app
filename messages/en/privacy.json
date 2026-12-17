@@ -65,7 +65,7 @@
     "site2": "It creates no accounts; there is no sign up or sign in.",
     "site3": "It loads no third-party scripts or fonts.",
     "site4": "Visits are counted with Umami, running on the developer's own server. Umami sets no cookies, does not store your IP address and identifies no one as a person. It records the page you open, the source that brought you here, your browser, operating system, device type, screen size, language, and the country and city derived from your IP address.",
-    "site5": "Access logs of requests to the site are produced by the hosting stack: Cloudflare in front, the site's own server behind it. The logs are not used for analytics. Logs on the site's own server are kept for at most 14 days; records that Cloudflare keeps follow Cloudflare's own privacy policy.",
+    "site5": "Requests to the site pass through Cloudflare first. Records that Cloudflare keeps are not used for analytics and follow Cloudflare's own privacy policy. The site's own server keeps no access logs of visits.",
     "changesTitle": "Changes and contact",
     "changesBody": "If this policy changes, the new text is published on this page and the date above is updated.",
     "contactBody": "For questions and requests, use the channels on the <link>support page</link>.",
