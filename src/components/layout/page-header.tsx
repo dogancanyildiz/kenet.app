@@ -3,22 +3,16 @@ import type { ReactNode } from "react";
 type PageHeaderProps = {
   title: string;
   lead?: string;
-  eyebrow?: string;
   /** One quiet line under the lead, e.g. the policy's last-updated date. */
   meta?: ReactNode;
 };
 
-/** Title block of a secondary page: optional eyebrow, h1, lead and meta. */
-export function PageHeader({ title, lead, eyebrow, meta }: PageHeaderProps) {
+/** Title block of a secondary page: h1, optional lead and meta. */
+export function PageHeader({ title, lead, meta }: PageHeaderProps) {
   return (
     <header className="pt-12 sm:pt-16 lg:pt-20">
       <div className="page-shell">
-        {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
-        <h1
-          className={`text-[40px] leading-[1.1] font-semibold tracking-tight sm:text-5xl ${
-            eyebrow ? "mt-2" : ""
-          }`.trim()}
-        >
+        <h1 className="text-[40px] leading-[1.1] font-semibold tracking-tight sm:text-5xl">
           {title}
         </h1>
         {lead ? (

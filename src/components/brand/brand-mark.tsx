@@ -4,13 +4,7 @@
  * accent strip in the accent token, so it follows light, dark and Increase
  * Contrast like every other element.
  */
-export function BrandMark({
-  className = "",
-  size = 28,
-}: {
-  className?: string;
-  size?: number;
-}) {
+export function BrandMark({ size }: { size: number }) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,7 +13,6 @@ export function BrandMark({
       height={size}
       aria-hidden="true"
       focusable="false"
-      className={className}
     >
       <g fill="currentColor">
         <path d="M346.537 429.976 L507.05 269.462 A175 175 0 0 1 777.903 487.989 L714.193 424.279 A89 89 0 0 0 567.861 330.274 L407.348 490.787 Z" />
