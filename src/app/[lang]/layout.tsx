@@ -94,7 +94,7 @@ export async function generateMetadata({
       description: t("defaultDescription"),
       images: [{ url: image.url, alt: image.alt }],
     },
-    ...smartAppBanner(site.appStoreUrl),
+    ...smartAppBanner(site.appStoreUrls?.[lang] ?? null),
     robots: {
       index: true,
       follow: true,

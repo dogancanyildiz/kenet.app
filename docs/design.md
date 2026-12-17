@@ -78,7 +78,7 @@ Kontrast alt sınırları: metin rolleri 4,5:1, kontrol çizgisi 3:1; `tests/des
 | Kapanış bandı | `components/home/closing.tsx` | Kart yok; üstte `rule`, solda cümle ve not, sağda mağaza girişi |
 | Satır içi simgeler | `components/ui/icons.tsx` | Eğik ok ve chevron; 1,5 çizgi, `currentColor` |
 | Marka işareti | `components/brand/brand-mark.tsx` | Uygulama simgesinin iki şeridi; mürekkep `currentColor`, vurgu `accent` |
-| Mağaza girişi | `components/store-badge.tsx` | Bağlantı varken `accent` düğme (gerçek `a`); yokken ikincil renkte düz metin satırı, 44 px yükseklik, çerçevesiz (kural 3) |
+| Mağaza girişi | `components/store-badge.tsx` | Adres sayfanın diline göre `site.appStoreUrls` içinden gelir. Bağlantı varken `accent` düğme (gerçek `a`); yokken ikincil renkte düz metin satırı, 44 px yükseklik, çerçevesiz (kural 3) |
 | Madde listesi | `components/ui/bullet-list.ts` | `bulletListClass`: `accent` disk işareti (kural 9b) |
 
 ## Simge

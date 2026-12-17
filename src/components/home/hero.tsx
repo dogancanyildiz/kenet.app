@@ -15,6 +15,8 @@ type HeroProps = {
   title: string;
   lead: string;
   platformsShort: string;
+  /** App Store listing for this page's language; null shows the soon label. */
+  storeUrl: string | null;
   storeBadge: string;
   storeBadgeSoon: string;
   phoneAlt: string;
@@ -30,6 +32,7 @@ export function Hero({
   title,
   lead,
   platformsShort,
+  storeUrl,
   storeBadge,
   storeBadgeSoon,
   phoneAlt,
@@ -46,7 +49,11 @@ export function Hero({
           {lead}
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3">
-          <StoreBadge label={storeBadge} soonLabel={storeBadgeSoon} />
+          <StoreBadge
+            url={storeUrl}
+            label={storeBadge}
+            soonLabel={storeBadgeSoon}
+          />
           <p className="text-[15px] text-text-secondary">{platformsShort}</p>
         </div>
         {/* Instead of ratings: facts a reader can check (research A2). */}
