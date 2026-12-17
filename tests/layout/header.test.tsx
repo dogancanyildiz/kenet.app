@@ -7,22 +7,19 @@ import { loadMessages } from "@/i18n/messages";
 import type { AppLocale } from "@/i18n/routing";
 import { Header } from "@/components/layout/header";
 
-// Replaces next-intl's navigation wrapper so the render never needs an App
-// Router context. The stand-in Link writes the locale into a data attribute,
-// enough to tell which language each switcher link targets.
+// Replaces the parts of next-intl's navigation wrapper that need an App Router
+// context. The stand-in Link marks itself, enough to tell a client navigation
+// from a plain anchor.
 let pathname = "/";
-vi.mock("@/i18n/navigation", () => ({
+vi.mock("@/i18n/navigation", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/i18n/navigation")>()),
   usePathname: () => pathname,
   Link: ({
     href,
-    locale,
     children,
     ...props
-  }: AnchorHTMLAttributes<HTMLAnchorElement> & {
-    href: string;
-    locale?: string;
-  }) => (
-    <a href={href} data-locale={locale} {...props}>
+  }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) => (
+    <a href={href} data-client-link {...props}>
       {children}
     </a>
   ),
@@ -70,27 +67,27 @@ describe("header navigation", () => {
 
 describe("language switcher", () => {
   it.each([
-    ["tr", "/support"],
-    ["en", "/privacy"],
+    ["tr", "/", ["/", "/en"]],
+    ["tr", "/support", ["/destek", "/en/support"]],
+    ["en", "/privacy", ["/gizlilik", "/en/privacy"]],
   ] as const)(
     "on %s %s links both languages to the same page, Turkish first",
-    async (lang, path) => {
+    async (lang, path, hrefs) => {
       await renderHeader(lang, path);
       const nav = screen.getByRole("navigation", {
         name: lang === "tr" ? "Dil" : "Language",
       });
       const links = within(nav).getAllByRole("link");
-      expect(links.map((a) => a.getAttribute("data-locale"))).toEqual([
+      expect(links.map((a) => a.getAttribute("href"))).toEqual(hrefs);
+      expect(links.map((a) => a.getAttribute("hreflang"))).toEqual([
         "tr",
         "en",
       ]);
+      expect(links.map((a) => a.getAttribute("lang"))).toEqual(["tr", "en"]);
+      // A client navigation across languages unmounts <head> and crashes when
+      // an extension has removed a script from it.
       for (const link of links) {
-        expect(link).toHaveAttribute("href", path);
-        expect(link).toHaveAttribute(
-          "hrefLang",
-          link.getAttribute("data-locale")
-        );
-        expect(link).toHaveAttribute("lang", link.getAttribute("data-locale"));
+        expect(link).not.toHaveAttribute("data-client-link");
       }
     }
   );
