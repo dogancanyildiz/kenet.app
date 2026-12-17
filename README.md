@@ -93,7 +93,7 @@ Belirsiz bir ad varsa uygulama sorar, tahmin etmez.
 
 | Platform       | Durum                                                                |
 | -------------- | -------------------------------------------------------------------- |
-| iPhone ve iPad | Mağazaya ilk sürümle girer.                                          |
+| iPhone ve iPad | App Store'da.                                                        |
 | Mac            | Mağazaya iPhone ve iPad sürümünden sonra girer.                      |
 | Dil            | Arayüz Türkçe ve İngilizcedir; cihazda Kenet için seçili dili izler. |
 
