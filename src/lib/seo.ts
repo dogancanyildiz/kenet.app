@@ -76,7 +76,7 @@ export function appStoreIdFromUrl(url: string | null): string | null {
 /**
  * Smart App Banner (<meta name="apple-itunes-app">). Absent while the app is
  * not in the store: a banner without an id does nothing. Filling
- * site.appStoreUrl turns it on.
+ * site.appStoreUrls turns it on.
  */
 export function smartAppBanner(
   appStoreUrl: string | null

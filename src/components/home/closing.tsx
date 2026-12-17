@@ -10,6 +10,8 @@ type ClosingProps = {
   platformsLabel: string;
   /** Plain status lines: which platform reaches the store when, and the UI language. */
   platforms: readonly string[];
+  /** App Store listing for this page's language; null shows the soon label. */
+  storeUrl: string | null;
   storeBadge: string;
   storeBadgeSoon: string;
 };
@@ -25,6 +27,7 @@ export function Closing({
   privacy,
   platformsLabel,
   platforms,
+  storeUrl,
   storeBadge,
   storeBadgeSoon,
 }: ClosingProps) {
@@ -50,7 +53,11 @@ export function Closing({
           </p>
         </div>
         <div className="shrink-0">
-          <StoreBadge label={storeBadge} soonLabel={storeBadgeSoon} />
+          <StoreBadge
+            url={storeUrl}
+            label={storeBadge}
+            soonLabel={storeBadgeSoon}
+          />
         </div>
       </div>
       <div className="mt-8">

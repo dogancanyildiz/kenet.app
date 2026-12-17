@@ -12,6 +12,7 @@ import { Screens } from "@/components/home/screens";
 import { Vault } from "@/components/home/vault";
 import { Closing } from "@/components/home/closing";
 import { PREVIEW_VIDEO, SCREENS_DIR } from "@/lib/screens";
+import { site } from "@/lib/site";
 
 type PageProps = { params: Promise<{ lang: string }> };
 
@@ -40,6 +41,7 @@ export default async function HomePage({ params }: PageProps) {
 
   const dir = SCREENS_DIR[locale];
   const previewVideo = PREVIEW_VIDEO[locale];
+  const storeUrl = site.appStoreUrls?.[locale] ?? null;
 
   const phones = [
     {
@@ -89,6 +91,7 @@ export default async function HomePage({ params }: PageProps) {
           title={t("title")}
           lead={t("lead")}
           platformsShort={t("platformsShort")}
+          storeUrl={storeUrl}
           storeBadge={t("storeBadge")}
           storeBadgeSoon={t("storeBadgeSoon")}
           phoneAlt={t("phoneAlt")}
@@ -196,6 +199,7 @@ export default async function HomePage({ params }: PageProps) {
             t("closingPlatformMac"),
             t("closingLanguage"),
           ]}
+          storeUrl={storeUrl}
           storeBadge={t("storeBadge")}
           storeBadgeSoon={t("storeBadgeSoon")}
         />

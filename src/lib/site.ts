@@ -1,3 +1,5 @@
+import type { AppLocale } from "@/i18n/routing";
+
 /**
  * Fixed facts about the product the site describes. Anything that can change
  * per deploy belongs in env.ts; anything that is prose belongs in messages/.
@@ -10,10 +12,15 @@ export const site = {
   ownerUrl: "https://www.dogancanyildiz.com",
   ownerName: "Doğan Can YILDIZ",
   /**
-   * App Store listing. null until the app is published: the badge then renders
-   * as a disabled "coming soon" element instead of a dead link.
+   * App Store listing per site language: the Turkish pages link the Turkish
+   * storefront, the English pages the US one (owner's decision, 2026-12-17).
+   * null until the app is published: the badge then renders as a quiet
+   * "coming soon" line instead of a dead link.
    */
-  appStoreUrl: null as string | null,
+  appStoreUrls: {
+    tr: "https://apps.apple.com/tr/app/kenet/id6820208216",
+    en: "https://apps.apple.com/us/app/kenet/id6820208216",
+  } as Record<AppLocale, string> | null,
   /**
    * Owner's self-hosted, cookieless Umami. A constant because the CSP in
    * next.config.ts has to name the origin literally. The website id is the

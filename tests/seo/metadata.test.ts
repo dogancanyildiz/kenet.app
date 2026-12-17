@@ -132,26 +132,29 @@ describe("layout head", () => {
   );
 
   it("ships no Smart App Banner while the app is not in the store", async () => {
-    const metadata = await layoutMetadata({
-      params: Promise.resolve({ lang: "tr" }),
-    });
-    expect(metadata.itunes).toBeUndefined();
-  });
-
-  it("wires the Smart App Banner once the store url carries an id", async () => {
     const { site } = await import("@/lib/site");
-    const mutable = site as { appStoreUrl: string | null };
-    const original = mutable.appStoreUrl;
-    mutable.appStoreUrl = "https://apps.apple.com/tr/app/kenet/id1234567890";
+    const mutable = site as { appStoreUrls: Record<string, string> | null };
+    const original = mutable.appStoreUrls;
+    mutable.appStoreUrls = null;
     try {
       const metadata = await layoutMetadata({
         params: Promise.resolve({ lang: "tr" }),
       });
-      expect(metadata.itunes).toEqual({ appId: "1234567890" });
+      expect(metadata.itunes).toBeUndefined();
     } finally {
-      mutable.appStoreUrl = original;
+      mutable.appStoreUrls = original;
     }
   });
+
+  it.each(LOCALES)(
+    "%s: wires the Smart App Banner from the listing id",
+    async (lang) => {
+      const metadata = await layoutMetadata({
+        params: Promise.resolve({ lang }),
+      });
+      expect(metadata.itunes).toEqual({ appId: "6820208216" });
+    }
+  );
 
   it("keeps snippets unlimited for search and answer engines", async () => {
     const metadata = await layoutMetadata({
