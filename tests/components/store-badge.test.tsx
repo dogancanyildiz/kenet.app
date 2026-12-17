@@ -1,21 +1,13 @@
 // @vitest-environment jsdom
 import { render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
-
-const siteMock = vi.hoisted(() => ({ appStoreUrl: null as string | null }));
-
-vi.mock("@/lib/site", () => ({ site: siteMock }));
+import { describe, expect, it } from "vitest";
 
 import { StoreBadge } from "@/components/store-badge";
 
 describe("StoreBadge", () => {
-  afterEach(() => {
-    siteMock.appStoreUrl = null;
-  });
-
   it("is a quiet label, not a control, while there is no listing", () => {
     const { container } = render(
-      <StoreBadge label="Download" soonLabel="Coming soon" />
+      <StoreBadge url={null} label="Download" soonLabel="Coming soon" />
     );
     const soon = screen.getByText("Coming soon");
 
@@ -29,8 +21,13 @@ describe("StoreBadge", () => {
   });
 
   it("is a real link with the button look once the listing exists", () => {
-    siteMock.appStoreUrl = "https://apps.apple.com/app/id0000000000";
-    render(<StoreBadge label="Download" soonLabel="Coming soon" />);
+    render(
+      <StoreBadge
+        url="https://apps.apple.com/app/id0000000000"
+        label="Download"
+        soonLabel="Coming soon"
+      />
+    );
     const link = screen.getByRole("link", { name: "Download" });
 
     expect(link.getAttribute("href")).toBe(

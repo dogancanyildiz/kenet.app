@@ -139,7 +139,15 @@ describe("home page", () => {
     ]);
 
     expect(screen.queryAllByRole("heading", { level: 3 })).toHaveLength(0);
-    expect(screen.getAllByText("Yakında App Store'da")).toHaveLength(2);
+    const storeLinks = screen.getAllByRole("link", {
+      name: "App Store'dan indir",
+    });
+    expect(storeLinks).toHaveLength(2);
+    for (const link of storeLinks) {
+      expect(link.getAttribute("href")).toBe(
+        "https://apps.apple.com/tr/app/kenet/id6820208216"
+      );
+    }
     expect(screen.getByText("iPhone, iPad ve Mac için.")).toBeTruthy();
   });
 
@@ -159,7 +167,15 @@ describe("home page", () => {
       "The screen you open every day stays simple; detail lives in the other tabs.",
       "The same vault as Obsidian. No export.",
     ]);
-    expect(screen.getAllByText("Coming soon to the App Store")).toHaveLength(2);
+    const storeLinks = screen.getAllByRole("link", {
+      name: "Download on the App Store",
+    });
+    expect(storeLinks).toHaveLength(2);
+    for (const link of storeLinks) {
+      expect(link.getAttribute("href")).toBe(
+        "https://apps.apple.com/us/app/kenet/id6820208216"
+      );
+    }
   });
 
   it("never nests a card inside a card", async () => {
@@ -340,12 +356,9 @@ describe("home page", () => {
     }
   });
 
-  it("shows the coming-soon store entry as text, not as a control", async () => {
+  it("shows the store entry as a link, never a disabled control", async () => {
     const { container } = await renderHome("tr");
-    for (const soon of screen.getAllByText("Yakında App Store'da")) {
-      expect(soon.closest("a, button")).toBeNull();
-      expect(soon.className).not.toMatch(/\b(border|bg-)/);
-    }
+    expect(screen.queryByText("Yakında App Store'da")).toBeNull();
     expect(container.querySelector("[aria-disabled]")).toBeNull();
   });
 
