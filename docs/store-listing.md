@@ -215,8 +215,8 @@ Uygulamanın sunucusu, analitiği ve GRDB (yerel SQLite indeksi) dışında üç
 
 | Konu | Not |
 |---|---|
-| Fiyat ve gelir modeli | Karar açık (kenet `decisions.md` açık soru 3, rapor Y5); metin fiyat anmaz |
-| Kategori | Sahibin kararı; aday "Yaşam Tarzı" ya da "Verimlilik" |
+| Fiyat ve gelir modeli | Kapandı: mağazada ücretsiz (2026-12-17); metin fiyat anmaz |
+| Kategori | Kapandı: mağazada "Verimlilik", ikinci "Yaşam Tarzı" (2026-12-17) |
 | Gizlilik etiketi | Uygulama veri toplamaz: App Store Connect'te "Veri toplanmıyor" (`PrivacyInfo.xcprivacy` ile uyumlu, rapor "Sağlam bulunanlar") |
 | Telif satırı | `2026 Doğan Can YILDIZ` biçimi önerilir; sahibin onayı |
 | Yaş derecelendirmesi | Anket sahibin; kullanıcı içeriği yalnız cihazda, paylaşım yok |

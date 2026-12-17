@@ -8,19 +8,21 @@ import { site } from "@/lib/site";
 /**
  * schema.org JSON-LD for the pages. Every string a reader sees comes from the
  * same message keys the page renders, so the markup cannot drift from the
- * visible text. Deliberately absent until the app is in the store and the
- * price is decided: offers, aggregateRating, review (no rating exists; a
- * made up one is structured data spam) and macOS in operatingSystem (the Mac
- * app reaches the store later, docs/product.md).
+ * visible text. Deliberately absent: aggregateRating, review (no rating
+ * exists; a made up one is structured data spam) and macOS in operatingSystem
+ * (the Mac app reaches the store later, docs/product.md).
  */
 
 type JsonLdNode = Record<string, unknown>;
 
 /**
- * App Store category from Google's applicationCategory list. Journals sit in
- * Lifestyle on the store; change it together with the store listing.
+ * The store lists the app under Productivity, then Lifestyle. Google accepts
+ * only its own applicationCategory list, which has no productivity value, so
+ * Lifestyle goes there and Productivity into the free-text subcategory.
+ * Change both together with the store listing.
  */
 export const APPLICATION_CATEGORY = "LifestyleApplication";
+export const APPLICATION_SUBCATEGORY = "Productivity";
 
 /** Platforms the store build runs on today. */
 export const OPERATING_SYSTEM = "iOS, iPadOS";
@@ -74,6 +76,7 @@ export function buildHomeGraph(options: {
     name: siteName,
     description,
     applicationCategory: APPLICATION_CATEGORY,
+    applicationSubCategory: APPLICATION_SUBCATEGORY,
     operatingSystem: OPERATING_SYSTEM,
     inLanguage: ["tr", "en"],
     url: homeUrl,
@@ -82,6 +85,8 @@ export function buildHomeGraph(options: {
       (file) => `${origin}${SCREENS_DIR[locale]}/${file}`
     ),
     author: { "@id": ids.developer },
+    // Free on the App Store; Google asks for an explicit 0.
+    offers: { "@type": "Offer", price: 0 },
   };
 
   const graph: JsonLdNode[] = [];
