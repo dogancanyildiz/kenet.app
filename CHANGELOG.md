@@ -5,6 +5,20 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) biçimini izle
 
 ## [Unreleased]
 
+## [0.6.2] - 2026-12-17
+
+### Fixes
+
+- `92b891f` yarım kalan yayın yeniden çalıştırılınca tamamlanır (#58)
+- `d0b6d3c` platform durumu satırı uygulamanın App Store'da olduğunu yazar (#57)
+
+### Other
+
+- `f1a77ed` kullanılmayan stil, yedek 404 sayfası, paket ve seçenekler silindi (#59)
+- `e17e580` **release**: sync version v0.6.1 (#56)
+
+**Tam değişiklik listesi**: [v0.6.1...v0.6.2](https://github.com/dogancanyildiz/kenet.app/compare/v0.6.1...v0.6.2)
+
 ## [0.6.1] - 2026-12-17
 
 ### Fixes
