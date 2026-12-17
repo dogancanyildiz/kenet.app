@@ -1,7 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { Link, usePathname } from "@/i18n/navigation";
+import { pathnameForLocale, usePathname } from "@/i18n/navigation";
 import { routing, type AppLocale } from "@/i18n/routing";
 
 /** Short code on screen, the language's own name for assistive technology. */
@@ -17,8 +17,12 @@ const LOCALES: Record<
  * Both languages side by side, Turkish first (it lives on the root). The
  * active one carries aria-current and the accent underline; the other links
  * to the same page in that language. With a `pathnames` map, usePathname
- * returns the internal template (`/privacy`), which is exactly what Link
- * needs to localize.
+ * returns the internal template (`/privacy`), which is exactly what
+ * pathnameForLocale needs.
+ *
+ * Plain anchors, not Link: the root layout is keyed by language, so a client
+ * navigation makes React unmount <html> and <head>. If a browser extension
+ * has removed a <head> script by then, removeChild throws and the page dies.
  *
  * Both codes show at every width. The rule between them sits 6 px off each
  * link so the 2 px focus ring (2 px offset) never touches it; to keep the
@@ -48,9 +52,8 @@ export function LanguageSwitcher() {
                   className="mx-1.5 block h-3.5 w-px bg-line"
                 />
               ) : null}
-              <Link
-                href={pathname}
-                locale={locale}
+              <a
+                href={pathnameForLocale(locale, pathname)}
                 hrefLang={locale}
                 lang={locale}
                 aria-current={isActive ? "true" : undefined}
@@ -58,7 +61,7 @@ export function LanguageSwitcher() {
               >
                 <span aria-hidden="true">{code}</span>
                 <span className="sr-only">{t(nameKey)}</span>
-              </Link>
+              </a>
             </li>
           );
         })}

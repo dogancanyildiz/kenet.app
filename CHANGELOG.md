@@ -5,6 +5,23 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) biçimini izle
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-17
+
+### Features
+
+- `874f996` App Store bağlantısı, Türkçe sayfada tr, İngilizce sayfada us mağazası (#49)
+- `05699d3` gizlilik sayfasına günlük süresi ve Apple tanılama paylaşımı (#48)
+
+### Fixes
+
+- `1bd0aa5` inline theme boot script constants without JSON.stringify (#50)
+
+### Other
+
+- `b3cf474` **release**: sync version v0.5.1 (#47)
+
+**Tam değişiklik listesi**: [v0.5.1...v0.6.0](https://github.com/dogancanyildiz/kenet.app/compare/v0.5.1...v0.6.0)
+
 ## [0.5.1] - 2026-12-15
 
 ### Fixes
