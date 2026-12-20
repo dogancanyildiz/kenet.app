@@ -5,7 +5,8 @@
 ## Ön koşul
 
 - [x] `kenet.app` alındı; kanonik host `www.kenet.app` (karar 2026-11-13).
-- [ ] Alan adı Cloudflare'a taşınır, proxied kipte.
+- [x] Alan adı Cloudflare'a taşındı, proxied kipte (2026-11-13).
+- [x] Site yayında: ilk yayın v0.2.0 (2026-11-13), `main`'e her birleştirmede Coolify yeniden derler.
 
 ## Coolify
 
@@ -23,6 +24,11 @@
 3. `.app` üst alan adı HSTS preload listesindedir; tarayıcı https'i zaten zorlar. Uygulama katmanındaki HSTS başlığı kalır.
 4. Cache: HTML için kural yok; uygulama `s-maxage=300` gönderir. `/_next/static/*` zaten `immutable`.
 5. Bot ve WAF: varsayılan; site form taşımaz. **Bot Fight Mode ve meydan okuma kapalı kalır:** açılırsa Cloudflare `__cf_bm` ya da `cf_clearance` çerezi koyar ve gizlilik sayfasındaki "çerez kullanmaz" cümlesi yanlış olur.
+6. Web Analytics (RUM) kapalı kalır (2026-12-08): açıkken Cloudflare sayfaya `cloudflareinsights` betiğini ekler ve "üçüncü taraf betik yok" kuralı bozulur. Sayfada bu etiket görünürse ayar geri açılmıştır.
+
+## Sunucu
+
+Traefik erişim günlüğü kapalıdır ve site konteyneri istek kaydı yazmaz (ölçüm 2026-12-17). Gizlilik sayfası buna dayanarak "erişim günlüğü tutmaz" der; günlük açılacaksa önce metin ve süreye bağlı silme ele alınır (karar 2026-12-17).
 
 ## GitHub
 

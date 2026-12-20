@@ -43,7 +43,7 @@ Kontrast alt sınırları: metin rolleri 4,5:1, kontrol çizgisi 3:1; `tests/des
 |---|---|
 | 1 | Bileşende hex renk yoktur; renk belirteçten gelir. |
 | 2 | Bağlantı metni metin rengindedir, anlamı alt çizgi taşır (`.prose-link`). Gezinme bağlantıları ikincil metin renginde, hover'da `well` zemin. |
-| 3 | Durumu yalnız renk anlatmaz. Mağaza kaydı yokken düğme yerine ikincil renkte sakin bir "Yakında App Store'da" satırı durur: çerçeve, dolgu ve `aria-disabled` yoktur, tıklanır izlenimi vermez; durumu sözcük anlatır. Bağlantı gelince `accent` düğme olur. |
+| 3 | Durumu yalnız renk anlatmaz. Mağaza girişi bağlantı varken `accent` düğmedir (2026-12-17'den beri). Adres yokken düğme yerine ikincil renkte sakin bir "Yakında App Store'da" satırı durur: çerçeve, dolgu ve `aria-disabled` yoktur, tıklanır izlenimi vermez; durumu sözcük anlatır. |
 | 4 | Dokunma hedefleri en az 44 px (`min-h-11`). |
 | 5 | Hareket yoktur: parıltı durağan, geçiş animasyonu yok. |
 | 5a | Ürün görseli yalnız gerçek ekran görüntüsüdür (Kenet arayüz turu, kurgusal örnek kasa); stok görsel, illüstrasyon, eğik ya da filtreli ekran yok. Her ekranın açık ve koyu çifti vardır; koyu çifti olmayan ekran (Graph, harita) seçilmez. Görseller `scripts/optimize-screens.mjs` ile WebP'ye çevrilir. |
@@ -69,12 +69,13 @@ Kontrast alt sınırları: metin rolleri 4,5:1, kontrol çizgisi 3:1; `tests/des
 | Bölüm başlığı | `components/layout/section-heading.tsx` | Etiket `p` (13 px ikincil) ve cümle `h2` (28–30 px); bütün sayfalarda |
 | Cihaz çerçevesi | `components/home/device-frame.tsx` | `device="phone"`: 1320:2868 iç oran (iPhone ekranı kırpılmadan; durum çubuğu ve sekme çubuğu kalır), 44/54 px köşe, 8 px `device-bezel`. `device="tablet"`: yatay iPad, 800:565 iç oran (durum çubuğu ve alttaki pencere tutamağı şeridi kırpılır), 20/32 px köşe, 6/12 px çerçeve. Açık ve koyu görsel `picture` ile; oranlar `scripts/optimize-screens.mjs` ile birlikte değişir |
 | Ekran karesi | `components/home/screens.tsx` | Mağaza tarzı kare: `surface` zemin, `rule` sınır, 20 px köşe, 5:7 oran; üstte 17 px yarı kalın kısa başlık ve 13 px ikincil satır, altta telefon karenin alt kenarından taşar ve kırpılır |
-| Üst bilgi | `components/layout/header.tsx` | 68 px satır: marka; sağda iki ayrı yer işareti, sayfalar (`nav-links.tsx`) ve dil |
+| Üst bilgi | `components/layout/header.tsx` | 68 px satır: marka; sağda iki ayrı yer işareti, sayfalar (`nav-links.tsx`) ve dil, ardından tema düğmesi |
+| Tema düğmesi | `components/layout/theme-toggle.tsx` | Güneş ve ay simgesi; açık ile koyu arasında çevirir, seçim `src/lib/theme.ts` ile saklanır (karar 2026-11-13) |
 | Sayfa bağlantıları | `components/layout/nav-links.tsx` | İstemci bileşeni yalnız `usePathname` için; geçerli sayfaya `aria-current="page"` |
 | Dil değiştirici | `components/layout/language-switcher.tsx` | TR ve EN (ince dikey ayraçla), Türkçe önce; kod ekranda, dilin kendi adı ekran okuyucuda (`a11y.localeTr`, `a11y.localeEn`); etkin dil `aria-current="true"`. İki dil her genişlikte görünür; ayraç iki yanda 6 px boşlukla durur, odak halkası ona değmez. 320 px'te satır sığsın diye sayfa bağlantıları `sm` altında 8 px yan dolgu alır ve 380 px altında marka adı gizlenir, işaret ve erişilebilir ad kalır |
 | Sayfa başlığı ek satırı | `components/layout/page-header.tsx` `meta` | Lead altında 14 px üçüncül metin (gizlilikte son güncelleme) |
 | Sayfa içi dizin | `components/privacy/privacy-toc.tsx` | "Bu sayfada": düz çapa listesi, solda `rule` çizgisi, hover'da `control`; `lg` ve üstünde yapışkan sol sütun. Betik ve kaydırma izleme yok |
-| Alt bilgi | `components/layout/footer.tsx` | Solda marka ve geliştirici cümlesi (ad cümle içi bağlantı), sağda iki sütun: Sayfalar, Proje (kaynak kodu, hata bildir, geliştiricinin sitesi). Alt şeritte telif ve derleme damgası (mono, üçüncül) |
+| Alt bilgi | `components/layout/footer.tsx` | Solda marka ve geliştirici cümlesi (ad cümle içi bağlantı), sağda iki sütun: Sayfalar, Proje (hata bildir, kaynak kodu; geliştiricinin sitesi soldaki cümlede olduğu için burada tekrar etmez). Alt şeritte telif ve derleme damgası (mono, üçüncül; derleme değişkeni boşsa gizlenir) |
 | Kapanış bandı | `components/home/closing.tsx` | Kart yok; üstte `rule`, solda cümle ve not, sağda mağaza girişi |
 | Satır içi simgeler | `components/ui/icons.tsx` | Eğik ok ve chevron; 1,5 çizgi, `currentColor` |
 | Marka işareti | `components/brand/brand-mark.tsx` | Uygulama simgesinin iki şeridi; mürekkep `currentColor`, vurgu `accent` |
@@ -87,4 +88,4 @@ Kontrast alt sınırları: metin rolleri 4,5:1, kontrol çizgisi 3:1; `tests/des
 
 ## Paylaşım kartı
 
-`public/og/kenet-2026-11.png`, 1200×630, `npm run og` (`scripts/render-og.mjs`) üretir ve commit'lenir. Açık Şafak zemini (`paper`) ve parıltı (`glow-a`, `glow-b` %16) `globals.css` dosyasından okunur; üstünde uygulama simgesi, iPhone'da Bugün ve kişi sayfası, iPad'de kişi sayfası durur. Kural 5a burada da geçerli: gerçek ekran, eğik ya da filtreli değil; çerçeve `device-bezel`. Kartta yazı yoktur: sharp SVG metnini makinedeki yazı tipleriyle çizer ve site yazı tipi taşımaz. Başlık, açıklama ve alt metin (`messages/*/seo.json`) sayfanın dilinde kartın yanında gider. Simge ya da bu üç ekran değişince betik yeniden koşulur.
+`public/og/kenet-2026-11.png`, 1200×630, `npm run og` (`scripts/render-og.mjs`) üretir ve commit'lenir. Açık Şafak zemini (`paper`) ve parıltı (`glow-a`, `glow-b` %16) `globals.css` dosyasından okunur; üstünde uygulama simgesi, iPhone'da görev panosu (Kanban) ve kişi sayfası, iPad'de Bugün ekranı durur (`scripts/render-og.mjs`). Kural 5a burada da geçerli: gerçek ekran, eğik ya da filtreli değil; çerçeve `device-bezel`. Kartta yazı yoktur: sharp SVG metnini makinedeki yazı tipleriyle çizer ve site yazı tipi taşımaz. Başlık, açıklama ve alt metin (`messages/*/seo.json`) sayfanın dilinde kartın yanında gider. Simge ya da bu üç ekran değişince betik yeniden koşulur.
