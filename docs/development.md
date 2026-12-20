@@ -28,9 +28,11 @@ npm run dev        # http://localhost:3000
 | `npm run lint`          | ESLint, tip duyarlı kurallar, uyarı sıfır                                                                     |
 | `npm run typecheck`     | `tsc --noEmit`                                                                                                |
 | `npm test`              | vitest; CI `--coverage` ekler                                                                                 |
-| `npm run format`        | Prettier denetimi; `format:write` yazar                                                                       |
+| `npm run test:css`      | Derlemeden sonra derlenmiş CSS'i denetler (`tests/design/compiled-css.test.ts`); CI build ardından koşar      |
+| `npm run format`        | Prettier denetimi (`docs/` dışarıda); `format:write` yazar                                                    |
 | `npm run verify:routes` | Derlemeden sonra her sayfanın iki dilde prerender edildiğini ve `/api` rotalarının dinamik kaldığını doğrular |
 | `npm run icons`         | `src/app/icon.svg` dosyasından `icon.png` ve `apple-icon.png` üretir; simge değişince çalıştırılır            |
+| `npm run og`            | Paylaşım kartını (`public/og/`) ekran görüntülerinden üretir; simge ya da karttaki ekranlar değişince         |
 | `npm run release:check` | `main`'e sonraki birleştirmenin keseceği sürümü basar, hiçbir şey yazmaz                                      |
 
 ## Ortam değişkenleri
@@ -43,18 +45,6 @@ npm run dev        # http://localhost:3000
 | `UMAMI_WEBSITE_ID`       | Build           | Hayır   | Umami'deki site kimliği (umami.dravcore.com, Settings > Websites). Boşsa ölçüm betiği basılmaz; CI boş bırakır. |
 
 Site çerez kullanmaz, hesap açmaz ve üçüncü taraf betik yüklemez. Ziyaretler sahibin kendi sunucusundaki çerezsiz Umami ile sayılır (karar 2026-12-08): köken `src/lib/site.ts` içindedir, betik yalnız üretim derlemesinde ve `UMAMI_WEBSITE_ID` varsa yüklenir.
-
-## Belge haritası
-
-| Belge                    | Konu                                                |
-| ------------------------ | --------------------------------------------------- |
-| `AGENTS.md`              | Ajan kuralları, değişmez kurallar, kalite kapıları  |
-| `docs/roadmap.md`        | Aşamalar ve aktif aşama                             |
-| `docs/product.md`        | Sitenin anlattığı ürün, hedef kitle, sayfa amaçları |
-| `docs/pages.md`          | Sayfa sayfa içerik ve yerleşim                      |
-| `docs/design.md`         | Şafak'ın web uyarlaması, belirteçler, kurallar      |
-| `docs/decisions.md`      | Karar günlüğü                                       |
-| `docs/deploy/coolify.md` | Coolify ve Cloudflare kurulum adımları              |
 
 ## Dağıtım
 
