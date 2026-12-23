@@ -194,11 +194,7 @@ export default async function HomePage({ params }: PageProps) {
           note={t("closingNote")}
           privacy={(link) => t.rich("closingPrivacy", { link })}
           platformsLabel={t("closingPlatformsLabel")}
-          platforms={[
-            t("closingPlatformMobile"),
-            t("closingPlatformMac"),
-            t("closingLanguage"),
-          ]}
+          platforms={[t("closingPlatforms"), t("closingLanguage")]}
           storeUrl={storeUrl}
           storeBadge={t("storeBadge")}
           storeBadgeSoon={t("storeBadgeSoon")}

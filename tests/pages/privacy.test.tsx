@@ -58,7 +58,7 @@ const cases = [
       "Bu site",
       "Değişiklikler ve iletişim",
     ],
-    updated: "Son güncelleme: 17 Aralık 2026",
+    updated: "Son güncelleme: 23 Aralık 2026",
     supportHref: "/destek",
   },
   {
@@ -71,7 +71,7 @@ const cases = [
       "This site",
       "Changes and contact",
     ],
-    updated: "Last updated: December 17, 2026",
+    updated: "Last updated: December 23, 2026",
     supportHref: "/en/support",
   },
 ];
@@ -107,7 +107,7 @@ describe.each(cases)("privacy page ($lang)", (c) => {
     await renderPage(c.lang);
     const time = document.querySelector("time");
 
-    expect(time?.getAttribute("dateTime")).toBe("2026-12-17");
+    expect(time?.getAttribute("dateTime")).toBe("2026-12-23");
     expect(time?.parentElement?.textContent).toBe(c.updated);
   });
 

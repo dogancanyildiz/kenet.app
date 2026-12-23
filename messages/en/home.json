@@ -2,7 +2,7 @@
   "home": {
     "title": "Write; let who, where and when link themselves.",
     "lead": "Kenet is a personal journal that needs no account and keeps everything in plain Markdown files. It links the short entries you write during the day to people, places and time on its own, in a vault Obsidian can open.",
-    "platformsShort": "iPhone and iPad; Mac later",
+    "platformsShort": "iPhone, iPad and Mac",
     "storeBadgeSoon": "Coming soon to the App Store",
     "storeBadge": "Download on the App Store",
     "phoneAlt": "Kenet Today screen: day and week strip, masthead line, goals, tasks and the quick entry field",
@@ -85,8 +85,7 @@
     "closingNote": "Your data stays yours as plain Markdown files.",
     "closingPrivacy": "The app collects no data, and this site uses no cookies. <link>Privacy policy</link>",
     "closingPlatformsLabel": "Platform status",
-    "closingPlatformMobile": "iPhone and iPad: on the App Store.",
-    "closingPlatformMac": "Mac: reaches the store after iPhone and iPad.",
+    "closingPlatforms": "iPhone, iPad and Mac: on the App Store.",
     "closingLanguage": "The interface is in Turkish and English and follows the language set for Kenet on your device."
   }
 }

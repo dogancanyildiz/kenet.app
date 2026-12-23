@@ -9,7 +9,7 @@
 | Ad | Kenet |
 | Tek cümle | Gün içinde yazdığın kısa olayları kişilere, konumlara ve zamana kendiliğinden bağlayan; görevleri ve hedefleri de aynı yerde tutan, verisi düz Markdown olan kişisel günlük. |
 | Vaat cümlesi | "Yaz; kim, nerede ve ne zaman kendiliğinden bağlansın. Dosyalar hep senin." |
-| Platform | iPhone, iPad ve Mac. iPhone ve iPad sürümü App Store'da (site bağlantısı 2026-12-17); Mac uygulaması mağazaya sonra girer. |
+| Platform | iPhone, iPad ve Mac. Üçü de App Store'da, aynı mağaza kaydında (iPhone ve iPad 2026-12-16, Mac 2026-12-23). |
 | Veri | Obsidian uyumlu Markdown kasa; SQLite yalnız indeks. Hesap yok, bulut hesabı yok; iCloud kasası isteğe bağlı. |
 | Dil | Türkçe ve İngilizce. Uygulamanın arayüzü cihazda Kenet için seçili dili izler. |
 | Lisans ve fiyat | Tüm hakları saklıdır. Uygulama App Store'da ücretsizdir; kategori Verimlilik, ikinci Yaşam Tarzı (karar 2026-12-17). |
