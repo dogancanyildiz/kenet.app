@@ -2,7 +2,7 @@
 
 **Amaç:** App Store Connect'e girilecek metinlerin tr ve en taslağı. Kaynak: kenet `raporlar/asama-17/inceleme/rapor-yayin.md` Y3; ürün iddiaları `docs/product.md` "Sitede anılan özellikler ve kanıtı" tablosuna ve kenet `docs/product.md` belgesine dayanır.
 
-**Durum:** Taslak, 2026-11-11. Mağazaya girmeden önce sahibin onayı gerekir. İlk mağaza sürümü iPhone ve iPad içindir; Mac sonra gelir, bu yüzden metin Mac'i anmaz.
+**Durum:** Taslak 2026-11-11'de yazıldı; uygulama App Store'da (site bağlantısı 2026-12-17, PR #49). App Store Connect'teki metinle birebir eşitliği bu depoda doğrulanmadı: metin mağazada değişirse burası da güncellenir. Mağaza sürümü iPhone ve iPad içindir; Mac sonra gelir, bu yüzden metin Mac'i anmaz.
 
 Kurallar: fiyat, "ücretsiz", "açık kaynak", şifreleme ve puan iddiası yok; kilit ekranı ve hızlı giriş widget'ları anılmaz: kodda varlar (kenet `Widgets/KenetWidgetBundle.swift`, `docs/roadmap.md` Aşama 11) ama gerçek cihazda denenmediler. Anahtar sözcükler ad ve alt başlıktaki sözcükleri tekrar etmez, başka uygulama ya da marka adı taşımaz (App Store kuralı 2.3.7); virgülle ayrılır, boşluk yoktur.
 
@@ -221,4 +221,4 @@ Uygulamanın sunucusu, analitiği ve GRDB (yerel SQLite indeksi) dışında üç
 | Telif satırı | `2026 Doğan Can YILDIZ` biçimi önerilir; sahibin onayı |
 | Yaş derecelendirmesi | Anket sahibin; kullanıcı içeriği yalnız cihazda, paylaşım yok |
 | AB tacir beyanı | Rapor Y6; sahibin kararı |
-| Ekran görüntüleri | Rapor Y4: 6,9 inç iPhone ve 13 inç iPad boyutu gerekir |
+| Ekran görüntüleri | Kapandı: 6,9 inç iPhone ve 13 inç iPad turu (rapor Y4); TR ve EN önizleme videoları ve ekranlar PR #36 (2026-12-07) |
