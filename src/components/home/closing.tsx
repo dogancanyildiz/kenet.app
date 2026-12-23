@@ -62,7 +62,7 @@ export function Closing({
       </div>
       <div className="mt-8">
         <p className="eyebrow">{platformsLabel}</p>
-        <ul className="mt-2 grid gap-1 text-[15px] leading-6 text-text-secondary sm:grid-cols-3 sm:gap-6">
+        <ul className="mt-2 grid gap-1 text-[15px] leading-6 text-text-secondary sm:grid-cols-2 sm:gap-6">
           {platforms.map((item) => (
             <li key={item}>{item}</li>
           ))}
