@@ -2,7 +2,7 @@
 
 **Amaç:** App Store Connect'e girilecek metinlerin tr ve en taslağı. Kaynak: kenet `raporlar/asama-17/inceleme/rapor-yayin.md` Y3; ürün iddiaları `docs/product.md` "Sitede anılan özellikler ve kanıtı" tablosuna ve kenet `docs/product.md` belgesine dayanır.
 
-**Durum:** Taslak 2026-11-11'de yazıldı; uygulama App Store'da (site bağlantısı 2026-12-17, PR #49). App Store Connect'teki metinle birebir eşitliği bu depoda doğrulanmadı: metin mağazada değişirse burası da güncellenir. Mağaza sürümü iPhone ve iPad içindir; Mac sonra gelir, bu yüzden metin Mac'i anmaz.
+**Durum:** Taslak 2026-11-11'de yazıldı; uygulama App Store'da (site bağlantısı 2026-12-17, PR #49). App Store Connect'teki metinle birebir eşitliği bu depoda doğrulanmadı: metin mağazada değişirse burası da güncellenir. Mac sürümü 2026-12-23'te aynı kayıtta yayına girdi; aşağıdaki taslak ondan önce yazıldı ve Mac'i anmaz.
 
 Kurallar: fiyat, "ücretsiz", "açık kaynak", şifreleme ve puan iddiası yok; kilit ekranı ve hızlı giriş widget'ları anılmaz: kodda varlar (kenet `Widgets/KenetWidgetBundle.swift`, `docs/roadmap.md` Aşama 11) ama gerçek cihazda denenmediler. Anahtar sözcükler ad ve alt başlıktaki sözcükleri tekrar etmez, başka uygulama ya da marka adı taşımaz (App Store kuralı 2.3.7); virgülle ayrılır, boşluk yoktur.
 

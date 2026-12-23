@@ -2,7 +2,7 @@
   "home": {
     "title": "Yaz; kim, nerede ve ne zaman kendiliğinden bağlansın.",
     "lead": "Kenet, hesap gerektirmeyen ve verisini düz Markdown dosyalarında tutan kişisel bir günlüktür. Gün içinde yazdığın kısa olayları kişilere, konumlara ve zamana kendiliğinden bağlar; kasan Obsidian ile uyumludur.",
-    "platformsShort": "iPhone ve iPad; Mac sonra",
+    "platformsShort": "iPhone, iPad ve Mac",
     "storeBadgeSoon": "Yakında App Store'da",
     "storeBadge": "App Store'dan indir",
     "phoneAlt": "Kenet Bugün ekranı: gün ve hafta şeridi, künye cümlesi, hedefler, görevler ve hızlı giriş alanı",
@@ -85,8 +85,7 @@
     "closingNote": "Veri düz Markdown dosyaları olarak hep senin.",
     "closingPrivacy": "Uygulama veri toplamaz, bu site çerez kullanmaz. <link>Gizlilik politikası</link>",
     "closingPlatformsLabel": "Platform durumu",
-    "closingPlatformMobile": "iPhone ve iPad: App Store'da.",
-    "closingPlatformMac": "Mac: mağazaya iPhone ve iPad sürümünden sonra girer.",
+    "closingPlatforms": "iPhone, iPad ve Mac: App Store'da.",
     "closingLanguage": "Arayüz Türkçe ve İngilizcedir; cihazda Kenet için seçili dili izler."
   }
 }

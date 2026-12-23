@@ -94,7 +94,7 @@ Belirsiz bir ad varsa uygulama sorar, tahmin etmez.
 | Platform       | Durum                                                                |
 | -------------- | -------------------------------------------------------------------- |
 | iPhone ve iPad | App Store'da.                                                        |
-| Mac            | Mağazaya iPhone ve iPad sürümünden sonra girer.                      |
+| Mac            | App Store'da.                                                        |
 | Dil            | Arayüz Türkçe ve İngilizcedir; cihazda Kenet için seçili dili izler. |
 
 Uygulama veri toplamaz, bu site çerez kullanmaz, hesap açmaz ve üçüncü taraf betik yüklemez;

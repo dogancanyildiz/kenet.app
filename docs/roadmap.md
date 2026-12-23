@@ -34,7 +34,7 @@
 | İnceleme | Bitti | Opus iki tur: 0 yüksek; 6 orta ve 25 düşük düzeltildi ya da ürün sorusu olarak PR gövdesine yazıldı |
 | Görsel doğrulama | Bitti | `scripts/screenshot.mjs` ile yerel Chrome headless, açık ve koyu, Kontrastı Artır ve Saydamlığı Azalt (`design.md` kural 5b; 2026-11-10'dan beri) |
 
-Ürün sahibine kalan soru (PR #7 ve #4 gövdelerinde): Mac sürümünde metinlerin yeniden gözden geçirilmesi. Kapananlar: künyedeki "6 ilke" satırı PR #8 ile kalktı (2026-11-10); erişim günlüğü ve Apple tanılama paylaşımı `docs/decisions.md` içinde (2026-12-17); "uygulama silinse de dosyalar kalır" ayrımı PR #10'dan beri kasa satırında; günlük önerileri `v1.0` iPhone sürümünde var, 10. satır doğru.
+PR #7 ve #4 gövdelerindeki sorular kapandı: Mac sürümü için metinler ve gizlilik listesi gözden geçirildi (2026-12-23); künyedeki "6 ilke" satırı PR #8 ile kalktı (2026-11-10); erişim günlüğü ve Apple tanılama paylaşımı `docs/decisions.md` içinde (2026-12-17); "uygulama silinse de dosyalar kalır" ayrımı PR #10'dan beri kasa satırında; günlük önerileri `v1.0` iPhone sürümünde var, 10. satır doğru.
 
 **Çıkış ölçütü:** Üç sayfa iki dilde yayına hazır; CI yeşil; Opus incelemesi orta ve üstü bulgu bırakmadı. Sağlandı.
 
@@ -59,7 +59,7 @@
 | Mağaza kaydıyla eşitleme | Bitti | Platform durumu "App Store'da" PR #57; JSON-LD fiyat ve kategori PR #62, v0.6.3 (2026-12-17) |
 | Sürüm notları sayfası | Yapılmadı | Kapsam kararı bekler |
 
-Karar bekleyen öteki konular (Orbit'te): paylaşım kartı iki dilde tek ve Türkçe ekranlı; lisans; destek e-postası; yaş; asıl Mac uygulaması mağazaya girince "Mac sonra" metinleri.
+Karar bekleyen öteki konular (Orbit'te): paylaşım kartı iki dilde tek ve Türkçe ekranlı; lisans; destek e-postası; yaş.
 
 ## Sonraki fikirler
 

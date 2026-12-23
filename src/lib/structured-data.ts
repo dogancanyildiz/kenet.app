@@ -8,9 +8,8 @@ import { site } from "@/lib/site";
 /**
  * schema.org JSON-LD for the pages. Every string a reader sees comes from the
  * same message keys the page renders, so the markup cannot drift from the
- * visible text. Deliberately absent: aggregateRating, review (no rating
- * exists; a made up one is structured data spam) and macOS in operatingSystem
- * (the Mac app reaches the store later, docs/product.md).
+ * visible text. Deliberately absent: aggregateRating and review (no rating
+ * exists; a made up one is structured data spam).
  */
 
 type JsonLdNode = Record<string, unknown>;
@@ -25,7 +24,7 @@ export const APPLICATION_CATEGORY = "LifestyleApplication";
 export const APPLICATION_SUBCATEGORY = "Productivity";
 
 /** Platforms the store build runs on today. */
-export const OPERATING_SYSTEM = "iOS, iPadOS";
+export const OPERATING_SYSTEM = "iOS, iPadOS, macOS";
 
 /** Real screens the app markup lists; files under SCREENS_DIR per locale. */
 const SCREENSHOTS = [

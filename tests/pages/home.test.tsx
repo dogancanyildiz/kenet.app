@@ -406,7 +406,7 @@ describe("home page", () => {
   it("states the platform status and the interface language in the closing", async () => {
     await renderHome("en");
     expect(
-      screen.getByText("Mac: reaches the store after iPhone and iPad.")
+      screen.getByText("iPhone, iPad and Mac: on the App Store.")
     ).toBeTruthy();
     expect(
       screen.getAllByRole("link", { name: "Privacy policy" })[0]

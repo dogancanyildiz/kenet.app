@@ -52,7 +52,7 @@ describe("home structured data", () => {
         "@id": "https://www.kenet.app/#app",
         name: "Kenet",
         description: home.lead,
-        operatingSystem: "iOS, iPadOS",
+        operatingSystem: "iOS, iPadOS, macOS",
         applicationCategory: "LifestyleApplication",
         applicationSubCategory: "Productivity",
         offers: { "@type": "Offer", price: 0 },
@@ -68,7 +68,7 @@ describe("home structured data", () => {
   it("makes no claim the product cannot back yet", async () => {
     for (const locale of ["tr", "en"] as const) {
       const json = JSON.stringify(await homeStructuredData(locale));
-      for (const forbidden of ["aggregateRating", "review", "macOS"]) {
+      for (const forbidden of ["aggregateRating", "review"]) {
         expect(json, forbidden).not.toContain(forbidden);
       }
     }
