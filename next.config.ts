@@ -120,7 +120,12 @@ const nextConfig: NextConfig = {
   // Standalone image has no sharp; screens are already small WebP files.
   images: { unoptimized: true },
   poweredByHeader: false,
+  // Keep `next dev` from writing its own blocks into AGENTS.md.
+  agentRules: false,
   experimental: {
+    // Also turns off Next's upgrade reminders; Dependabot and the CI npm
+    // audit report vulnerable versions.
+    agentUpgrade: false,
     // Lets src/app/global-not-found.tsx handle requests that never reach the
     // [lang] segment, with a stylesheet and an html lang attribute.
     globalNotFound: true,
