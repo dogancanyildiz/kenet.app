@@ -6,11 +6,11 @@
 
 - [x] `kenet.app` alındı; kanonik host `www.kenet.app` (karar 2026-11-13).
 - [x] Alan adı Cloudflare'a taşındı, proxied kipte (2026-11-13).
-- [x] Site yayında: ilk yayın v0.2.0 (2026-11-13), `main`'e her birleştirmede Coolify yeniden derler.
+- [x] Site yayında: ilk yayın v0.2.0 (2026-11-13), `main`'in CI'ı her geçişinde Coolify yeniden derler.
 
 ## Coolify
 
-1. Yeni kaynak: GitHub App ile `dogancanyildiz/kenet.app`, dal `main`, build pack **Dockerfile**.
+1. Yeni kaynak: GitHub App ile `dogancanyildiz/kenet.app`, dal `production` (CI ilerletir), build pack **Dockerfile**.
 2. Build değişkenleri: `NEXT_PUBLIC_SITE_URL=https://www.kenet.app`. `NEXT_PUBLIC_BUILD_SHA` ve `NEXT_PUBLIC_BUILD_DATE` boş bırakılır; Dockerfile `SOURCE_COMMIT` ve derleme saatine düşer. `UMAMI_WEBSITE_ID` Umami'deki site kimliğidir; girilmezse ölçüm betiği basılmaz.
 3. Port 3000; sağlık kontrolü imajın kendi `HEALTHCHECK` komutudur (`/api/health`).
 4. Alan adları `https://www.kenet.app,https://kenet.app`. "Redirect to www" açık, kalıcı (301).
