@@ -48,7 +48,8 @@ Site çerez kullanmaz, hesap açmaz ve üçüncü taraf betik yüklemez. Ziyaret
 
 ## Dağıtım
 
-Coolify bu depoyu GitHub App ile izler ve `main`'e her push'ta Dockerfile build pack ile derler.
+Coolify bu depoyu GitHub App ile izler ve `production` dalını Dockerfile build pack ile derler. Dalı
+`main`'in CI'ı geçince `publish` işi ilerletir; elle commit atılmaz. CI kırmızıysa canlı eski sürümde kalır.
 İmaj `.next/standalone` içinden `node server.js` çalıştırır; sağlık kontrolü `/api/health`.
 Yerel doğrulama:
 
