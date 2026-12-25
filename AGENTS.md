@@ -17,7 +17,7 @@
 | Diller       | Türkçe kökte (`/`, `/gizlilik`, `/destek`), İngilizce `/en` altında (`/en`, `/en/privacy`, `/en/support`).                                                                |
 | Sayfalar     | Ana sayfa, gizlilik politikası, destek. Mağaza kaydı `kenet.app/gizlilik` ve `kenet.app/destek` adreslerini ister; bu yollar değişmez.                                    |
 | Tasarım      | Şafak tasarım dili, kaynak `kenet/docs/design.md`. Site sistem görünümünü izler; üst çubuktaki tema düğmesi açık ya da koyuyu sabitleyebilir (`localStorage`, çerez yok). |
-| Barındırma   | Coolify, Dockerfile build pack, önde Traefik ve Cloudflare proxy. `main` dalından yayın.                                                                                  |
+| Barındırma   | Coolify, Dockerfile build pack, önde Traefik ve Cloudflare proxy. `production` dalından yayın.                                                                            |
 | Kanonik host | `www.kenet.app`. `kenet.app` (apex) yolu koruyarak 301 ile www'ye gider (karar 2026-11-13).                                                                               |
 
 ## Başlangıç akışı
