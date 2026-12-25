@@ -39,7 +39,7 @@
 - Commit mesajları Conventional Commits (`feat`, `fix`, `chore`, `docs`, `ci`, `test`); sürüm ve
   `CHANGELOG.md` bunlardan üretilir (`scripts/release-version.mjs`).
 - Dallanma: `feature/*` → `dev` (squash) → `main` (merge commit). `main`'e doğrudan push yok.
-  Sürüm çıkarma yalnız sahibinin talimatıyla yapılır.
+  CI yeşilse sürüm sormadan çıkarılır (kullanıcı kararı, 2026-12-25).
 - Sunucu adresi, parola ve anahtar hiçbir dosyaya yazılmaz; belgelerde `<ORIGIN_IPV4>` gibi yer
   tutucu kullanılır.
 
