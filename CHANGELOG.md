@@ -5,6 +5,24 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) biçimini izle
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-23
+
+### Features
+
+- `eafd747` Mac sürümünü App Store'da gösterir (#72)
+
+### Other
+
+- `2bb2570` next dev AGENTS.md dosyasına blok yazmaz (#70)
+- `477bfee` .env.example UMAMI_WEBSITE_ID satırını taşır (#69)
+- `e23a486` **deps**: bump the npm-minor-patch group with 6 updates (#68)
+- `5ca9a59` **deps**: bump the actions group with 2 updates (#67)
+- `eeb3d63` **deps**: bump node from `c20202e` to `deb5d66` (#66)
+- `9dcfa8f` belgeler güncel duruma getirildi (#65)
+- `7d51da6` **release**: sync version v0.6.3 (#64)
+
+**Tam değişiklik listesi**: [v0.6.3...v0.7.0](https://github.com/dogancanyildiz/kenet.app/compare/v0.6.3...v0.7.0)
+
 ## [0.6.3] - 2026-12-17
 
 ### Fixes
